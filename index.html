@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Baize Club</title>
+<meta name="description" content="The Baize Club: snooker scoring, league and calendar.">
+<meta name="apple-mobile-web-app-title" content="Baize Club">
+<meta name="application-name" content="Baize Club">
+<meta name="theme-color" content="#07170f">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(circle at 50% 30%, #163a2a, #07170f 70%);
+    color: #f3eee2; font: 17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; place-items: center; padding: 24px; text-align: center;
+  }
+  main { max-width: 420px; width: 100%; display: grid; gap: 18px; justify-items: center; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 14px 40px #0008, 0 0 0 1px #8a6a24; }
+  h1 { margin: 0; font: 700 30px/1.1 Georgia, serif; color: #e5bd5c; }
+  p { margin: 0; color: #a3b8ad; }
+  a.go {
+    display: block; width: 100%; padding: 16px; border-radius: 16px; text-decoration: none;
+    background: linear-gradient(180deg, #f0cd74, #d3a43d); color: #1d1606; font-weight: 700; font-size: 18px;
+  }
+  ol { text-align: left; margin: 0; padding-left: 22px; color: #f3eee2; }
+  ol li { margin: 6px 0; }
+  .card { width: 100%; background: #0d2419; border: 1px solid #2c4a3b; border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; }
+  .card b { color: #e5bd5c; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="apple-touch-icon.png" alt="The Baize Club logo">
+  <h1>The Baize Club</h1>
+
+  <section id="opening">
+    <p>Opening the app…</p>
+  </section>
+
+  <section id="setup" class="card" hidden>
+    <b>Add the Baize Club to your Home Screen</b>
+    <ol>
+      <li>Tap the <b>Share</b> button in Safari (the square with the arrow).</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Check the name says <b>Baize Club</b>, then tap <b>Add</b>.</li>
+    </ol>
+    <p>The icon on your Home Screen will open the app straight away. You’ll need to be signed in to Claude in Safari.</p>
+  </section>
+
+  <a class="go" id="go" href="https://claude.ai/artifact/WBxSA68VQK19HD7dDABSzH">Open the Baize Club</a>
+</main>
+<script>
+  // Visiting with ?add shows the Home Screen steps and removes "?add" from the address,
+  // so the Home Screen icon saves the plain address, which opens the app straight away.
+  (function () {
+    var APP = 'https://claude.ai/artifact/WBxSA68VQK19HD7dDABSzH';
+    var q = location.search + location.hash;
+    if (/[?&#]add\b/.test(q)) {
+      document.getElementById('opening').hidden = true;
+      document.getElementById('setup').hidden = false;
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    } else {
+      setTimeout(function () { location.replace(APP); }, 250);
+    }
+  })();
+</script>
+</body>
+</html>
