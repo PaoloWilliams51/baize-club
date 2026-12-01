@@ -795,6 +795,7 @@ body.night .sbar{background:linear-gradient(180deg,#0a0a0ccc,#0a0a0cf5 40%);bord
 .hrnew{justify-self:start;background:none;border:1px dashed #5aa9e688;color:#9cc8f0;min-height:40px;font-size:14px;padding:0 14px}
 body.night .hrun{background:radial-gradient(120% 160% at 100% 0%,#5aa9e626,transparent 55%),linear-gradient(160deg,#16191f,#0d0f13)}
 @media(max-width:560px){.hrun h3{font-size:17.5px}.hr-big{font-size:26px}.hr-steps{font-size:10.5px}.hr-act.three{grid-template-columns:1fr 1fr}.hr-act.three button:first-child{grid-column:1/-1}}
+.hx-tp.hx-hr{background:linear-gradient(160deg,#173247,#0c1c29);border-color:#5aa9e677}.hx-tp.hx-hr b{color:#cfe6ff}.hx-tp.hx-hr small{color:#9cc8f0}.hx-tp.hx-hr .hx-ic{background:#5aa9e633;color:#cfe6ff}
 </style>
 <script>
 /* Baize Club web: the app talks to window.claude.use(name). Here that is backed by Firebase. */
@@ -1512,12 +1513,21 @@ function hrCard(hs, inLine, use, g9) {
     ${hs.frames ? `<p class="hr-tally">Frames won so far: ${tally}</p>` : ''}
     <div class="hr-act"><button id="hruse" class="${use ? 'sel' : ''}">${ic('check')} Use tonight</button><button id="hrskip" class="${use ? '' : 'sel'}">Skip tonight</button></div></section>`;
 }
-function hrDialog() {
-  const R = hcrun || {}, regs = regulars().length ? regulars() : allPlayerNames();
-  let pl = R.player || regs.find(n => /paul/i.test(n)) || regs[regs.length - 1] || '', st = +R.start || 15, nights = +R.nights || 4, step = R.step == null ? 5 : +R.step;
+function hrSuggest() {
+  const regs = regulars().length ? regulars() : allPlayerNames(); let recs = [];
+  try { recs = frameRecords('all'); } catch (e) { return null; }
+  const rate = regs.map(n => { const mine = recs.filter(r => r.x.players.some(p => same(p, n))).slice(-40); const w = mine.filter(r => same(r.x.players[r.f.positions[0]], n)).length; return { n, f: mine.length, pct: mine.length ? Math.round(w / mine.length * 100) : 0 }; }).filter(r => r.f >= 15);
+  if (rate.length < 2) return null;
+  rate.sort((a, b) => a.pct - b.pct); const lo = rate[0], hi = rate[rate.length - 1], gap = hi.pct - lo.pct;
+  if (gap < 20) return null;
+  return { player: lo.n, start: Math.max(10, Math.min(30, Math.round(gap / 2 / 5) * 5)), lo, hi };
+}
+function hrDialog(pre) {
+  const R = hcrun || {}, regs = regulars().length ? regulars() : allPlayerNames(), sg = !hcrun && (pre || hrSuggest());
+  let pl = R.player || (sg && sg.player) || regs.find(n => /paul/i.test(n)) || regs[regs.length - 1] || '', st = +R.start || (sg && sg.start) || 15, nights = +R.nights || 4, step = R.step == null ? 5 : +R.step;
   const draw = () => {
     dlg.innerHTML = `<h2>${hcrun ? 'Change the challenge' : 'Head start challenge'}</h2>
-      <p class="note">One player starts every frame with extra points for a set number of match nights. Everyone else has to beat the start. Counts for the league.</p>
+      <p class="note">One player starts every frame with extra points for a set number of match nights. Everyone else has to beat the start. Counts for the league.</p>${sg && sg.lo ? `<p class="note" style="color:#9cc8f0">Suggested from the last 40 frames each: ${esc(first(sg.lo.n))} has won ${sg.lo.pct}% against ${esc(first(sg.hi.n))}’s ${sg.hi.pct}%, so +${sg.start}.</p>` : ''}
       <div class="field"><span>Who gets the head start</span><div class="pkgrid">${regs.map(n => `<button class="pk${same(n, pl) ? ' sel' : ''}" data-n="${esc(n)}" style="--c:${colourOf(n) || 'var(--gold)'}">${avatar(n, true)}<b>${esc(short(n))}</b></button>`).join('')}</div></div>
       <div class="field"><span>Head start each frame</span><div class="prow" style="grid-template-columns:48px 1fr 48px"><button id="sm" aria-label="Less">−</button><b class="num" style="text-align:center;font-size:26px">+${st}</b><button id="sp" aria-label="More">+</button></div></div>
       <div class="field"><span>Match nights</span><div class="seg" id="hn">${[2, 3, 4, 6, 8].map(v => `<button data-v="${v}" class="${nights === v ? 'sel' : ''}">${v}</button>`).join('')}</div></div>
@@ -2083,6 +2093,7 @@ function renderHome() {
   const lnp = document.getElementById('lnp'); if (lnp) lnp.onclick = () => { const x = allSessions().find(y => y.id === lnr.dataset.id); if (x) shareRecapPicture(x); };
   const lgl = document.getElementById('lgl'); if (lgl) lgl.onclick = () => { if (sc.z) period = 'season:' + sc.z.id; view = 'league'; render(); };
   app.querySelectorAll('.lvw').forEach(b => b.onclick = () => { liveId = b.dataset.id; view = 'live'; render(); });
+  app.querySelectorAll('.hx-tp[data-act]').forEach(b => b.onclick = () => { if (b.dataset.act === 'hrnew') hrDialog(); else { setup.game = 'standard'; startNew(); } });
   app.querySelectorAll('.hx-rr,.hx-tp[data-name]').forEach(b => b.onclick = () => { playerName = b.dataset.name; backToP = 'home'; view = 'player'; render(); });
 }
 
@@ -3567,8 +3578,16 @@ function titleRace(sc) {
       return `<button class="hx-rr" data-name="${esc(r.name)}"><span class="hx-rk">${i + 1}</span>${avatar(r.name)}<span class="hx-rn"><span><b>${firstN(r.name)}</b> ${mv}</span><small>${i === 0 ? `Leader · ${r.sessions} night${r.sessions === 1 ? '' : 's'}` : gap ? `${fmt(gap)} behind` : 'Level on top'}</small><i class="hx-bar"><i style="width:${L.points ? Math.max(4, r.points / L.points * 100) : 0}%;background:${colourOf(r.name) || (race.series || []).map(q => q.name === short(r.name) ? q.color : '').find(Boolean) || LINEPAL[i % LINEPAL.length]}"></i></i></span><span class="hx-pts">${fmt(r.points)}<small>pts</small></span></button>`; }).join('')}
     ${spark}<button class="hx-ghost" id="lgl" style="width:100%;margin-top:8px">Full table and seasons ${ic('next')}</button></section>`;
 }
+function hrTalk() {
+  const hs = hrState();
+  if (hs && hs.review) return ['⚖', `<b>${firstN(hs.R.player)}’s head start challenge</b> is done: ${hs.nightWins} night${hs.nightWins === 1 ? '' : 's'} won`, `${hs.during != null ? hs.during + '% of frames won with the start' : ''}${hs.before != null ? ` · ${hs.before}% before` : ''} · tap to review`, '', 'setup'];
+  if (hs) return ['⚖', `<b>${firstN(hs.R.player)}</b> starts every frame on <b>+${hs.pts}</b>`, `Head start challenge · night ${hs.night} of ${hs.R.nights}${hs.R.step ? ` · drops ${hs.R.step} for each night ${firstN(hs.R.player)} wins` : ''}`, '', 'setup'];
+  const sg = hrSuggest(); if (!sg) return null;
+  return ['⚖', `Suggested: <b>${firstN(sg.player)} +${sg.start}</b> head start`, `${firstN(sg.player)} has won ${sg.lo.pct}% of recent frames, ${firstN(sg.hi.player || sg.hi.n)} ${sg.hi.pct}%. Drops 5 for each night ${firstN(sg.player)} wins · tap to set up`, '', 'hrnew'];
+}
 function talkingPoints(sc) {
   const tps = [], nights = sc.nights;
+  try { const h = hrTalk(); if (h) tps.push(h); } catch (e) { }
   // best break of the scope
   const hbs = nights.map(x => ({ ...summary(x).hb, date: x.started })).filter(h => h.highBreak > 0).sort((a, b) => b.highBreak - a.highBreak);
   if (hbs.length) { const b = hbs[0], prev = hbs.find(h => !same(h.name, b.name)); tps.push(['★', `<b>${firstN(b.name)}’s ${b.highBreak}</b> is the best break ${sc.z ? 'of the season' : 'on record'}`, prev ? `Next best: ${firstN(prev.name)} ${prev.highBreak}` : esc(dateOf(b.date))]); }
@@ -3589,7 +3608,7 @@ function talkingPoints(sc) {
   }
   if (sc.z && tps.length < 3) { const left = dayDiff(localToday(), sc.z.end); if (left >= 0) tps.push(['⏳', `<b>${left} day${left === 1 ? '' : 's'}</b> left in ${esc(sc.z.name)}`, `Ends ${esc(fmtDay(sc.z.end))}`]); }
   if (!tps.length) return '';
-  return `<section><h2 class="hx-sec"><i style="background:#9a6ad6"></i>Talking points</h2><div class="hx-talk">${tps.slice(0, 3).map(([icn, t, s, who]) => `<${who ? `button class="hx-tp" data-name="${esc(who)}"` : 'div class="hx-tp"'}><span class="hx-ic">${icn}</span><p>${t}<small>${s}</small></p></${who ? 'button' : 'div'}>`).join('')}</div></section>`;
+  return `<section><h2 class="hx-sec"><i style="background:#9a6ad6"></i>Talking points</h2><div class="hx-talk">${tps.slice(0, 3).map(([icn, t, s, who, act]) => `<${act ? `button class="hx-tp hx-hr" data-act="${act}"` : who ? `button class="hx-tp" data-name="${esc(who)}"` : 'div class="hx-tp"'}><span class="hx-ic">${icn}</span><p>${t}<small>${s}</small></p></${who || act ? 'button' : 'div'}>`).join('')}</div></section>`;
 }
 function seasonRecords(sc) {
   const n = sc.nights; if (!n.length) return '';
