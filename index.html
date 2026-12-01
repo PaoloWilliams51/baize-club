@@ -665,6 +665,11 @@ body.night .setup .seg button.sel{background:linear-gradient(180deg,#ff5a4a,#c92
 body.night .setup .primary{background:linear-gradient(180deg,#ff5a4a,#c92a1e);border-color:#ff5a4a;color:#fff;box-shadow:0 8px 24px #ff4d3d44}
 body.night .setup .prow input,body.night .setup input{background:#15151a;border-color:#34343c}
 body.night .setup h2{color:#fff}
+
+.avb{position:relative}
+.avb.mine{box-shadow:0 0 0 2px var(--gold),0 6px 18px #e5bd5c33}
+.avb .you{position:absolute;top:6px;right:8px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#231703;border-radius:99px;padding:1px 7px}
+.avb.ro{cursor:default}.avb.ro:active{transform:none}
 </style>
 <script>
 /* Baize Club web: the app talks to window.claude.use(name). Here that is backed by Firebase. */
@@ -1254,6 +1259,14 @@ async function cloudSave(S) {
       for (const d of snap.docs) { const v = d.data(); if (v && v.player && drillOf(v.drill)) training[d.id] = { ...v, id: d.id, score: +v.score || 0 }; }
       saveTraining(); if (['practice', 'player', 'players', 'home'].includes(view)) render();
     }, () => { });
+    db.collection('avail').onSnapshot(snap => {
+      const m = {};
+      for (const d of snap.docs) { const v = d.data(); if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.date || '') && v.slug) (m[v.date] = m[v.date] || {})[v.slug] = ['in', 'maybe', 'out'].includes(v.v) ? v.v : ''; }
+      for (const k of Object.keys(queue)) if (k.startsWith('avail/') && !queue[k].del && queue[k].data) { const v = queue[k].data; (m[v.date] = m[v.date] || {})[v.slug] = v.v; }
+      availDocs = m; try { localStorage.setItem('baize_avail_v1', JSON.stringify(m)); } catch (e) { }
+      if (!availLoaded) { availLoaded = true; migrateMyAnswers(); }
+      if (['home', 'calendar'].includes(view)) render();
+    }, () => { });
     db.collection('fixtures').onSnapshot(snap => {
       const m = {}; for (const d of snap.docs) { const v = d.data(); if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.date || '')) m[d.id] = { ...v, avail: v.avail && typeof v.avail === 'object' ? v.avail : {} }; }
       for (const k of Object.keys(queue)) if (k.startsWith('fixtures/')) { const id = k.slice(9); if (queue[k].del) delete m[id]; else m[id] = queue[k].data; }
@@ -1788,6 +1801,16 @@ function renderMatches() {
 
 let playerName = null, backToP = 'players', pmode = 'league';
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+const MEMBERS = {
+  'paolowilliams51@gmail.com': 'Paolo Gwizdak-Williams', 'paolowilliams51@googlemail.com': 'Paolo Gwizdak-Williams',
+  'johnpaulcalcott@gmail.com': 'Paul Calcott', 'johnpaulcalcott@googlemail.com': 'Paul Calcott',
+  'francis.pw84@gmail.com': 'Francis Pellegrino-Williams', 'francis.pw84@googlemail.com': 'Francis Pellegrino-Williams'
+};
+const signedIn = () => !!(window.bcAccount && window.bcAccount.email);
+const me = () => signedIn() ? MEMBERS[String(window.bcAccount.email).toLowerCase()] || null : null;
+const isMember = n => Object.values(MEMBERS).some(m => same(m, n));
+const canEditPlayer = n => !signedIn() || !n || (me() && same(me(), n)) || !isMember(n);
+const canAnswer = n => !signedIn() || (me() && same(me(), n));
 function allPlayerNames() {
   const m = new Map();
   for (const x of allSessions()) for (const n of x.players) if (!m.has(n.toLowerCase())) m.set(n.toLowerCase(), n);
@@ -1875,7 +1898,7 @@ function renderPlayer() {
   app.innerHTML = `<div class="home">
     <button id="bk" style="justify-self:start">${ic('back')} ${backToP === 'home' ? 'Home' : backToP === 'league' ? 'League' : 'Players'}</button>
     <div class="pbanner" style="--c:${colourOf(name) || '#e5bd5c'}"><div class="phead">${avatar(name, true)}<div style="flex:1 1 200px"><h2>${esc(name)}</h2><p class="note" style="margin:4px 0 0">${prof(name).nickname ? '“' + esc(prof(name).nickname) + '” · ' : ''}${lrow ? `${ord(rank)} in the league · ${fmt(lrow.points)} pts all time` : 'Not in the league table yet'}</p></div>
-      <button id="edit">Edit profile</button></div></div>
+      ${canEditPlayer(name) ? `<button id="edit">${signedIn() && me() && same(me(), name) ? 'Edit my profile' : 'Edit profile'}</button>` : ''}</div></div>
     <div class="seg" id="pm" style="max-width:380px"><button data-v="league" class="${pmode === 'league' ? 'sel' : ''}">League only</button><button data-v="all" class="${pmode === 'all' ? 'sel' : ''}">All games</button></div>
 
     <section><p class="lbl"><span>Form and results</span></p>
@@ -1925,11 +1948,12 @@ function renderPlayer() {
   </div>`;
   document.getElementById('bk').onclick = () => { view = backToP; render(); };
   app.querySelectorAll('#pm button').forEach(b => b.onclick = () => { pmode = b.dataset.v; render(); });
-  document.getElementById('edit').onclick = () => openProfile(name);
+  const ed = document.getElementById('edit'); if (ed) ed.onclick = () => openProfile(name);
   app.querySelectorAll('.rv').forEach(b => b.onclick = () => { rivalA = name; rivalB = b.dataset.name; view = 'rivalry'; render(); });
 }
 
 function openProfile(name) {
+  if (name && !canEditPlayer(name)) { toast(`Only ${short(name).split(' ')[0]} can edit this profile`); return; }
   const isNew = !name;
   let crop = null;
   const CS = 480;
@@ -2502,7 +2526,8 @@ function rawBackup() {
       sessions: (remote || []).filter(d => d && d.id).map(d => [String(d.id), d]),
       players: ent(profiles), seasons: seasons.map(z => { const { id, ...rest } = z; return [id, rest]; }),
       training: ent(training).map(([k, v]) => { const { id, ...rest } = v; return [k, rest]; }), fixtures: ent(fixtures),
-      settings: series ? [['series', series]] : [], adjustments: adjRaw
+      settings: series ? [['series', series]] : [], adjustments: adjRaw,
+      avail: Object.entries(availDocs).flatMap(([d, o]) => Object.entries(o).map(([k, v]) => [d + '__' + k, { date: d, slug: k, v }]))
     },
     sessions: allSessions(), practice: trainList() };
 }
@@ -2510,7 +2535,7 @@ function importBackup(text) {
   let b; try { b = JSON.parse(text); } catch (e) { toast('That isn’t a Baize Club backup file'); return; }
   const cols = b && b.format === 'baize-backup-2' && b.collections;
   if (!cols) { toast('That backup is from an older version. Save a new one from the old app first.'); return; }
-  const OK = ['sessions', 'players', 'seasons', 'training', 'fixtures', 'settings', 'adjustments'];
+  const OK = ['sessions', 'players', 'seasons', 'training', 'fixtures', 'settings', 'adjustments', 'avail'];
   const jobs = []; for (const c of OK) for (const row of cols[c] || []) if (Array.isArray(row) && row[0] && row[1] && typeof row[1] === 'object') jobs.push(['' + c + '/' + String(row[0]).replace(/\//g, '_'), row[1]]);
   if (!jobs.length) { toast('Nothing to import in that file'); return; }
   const n = c => jobs.filter(j => j[0].startsWith(c + '/')).length;
@@ -2625,7 +2650,8 @@ async function saveFile(filename, data) {
 
 // ================= Calendar =================
 const FXKEY = 'baize_fixtures_v1', SERKEY = 'baize_series_v1';
-let fixtures = {}, series = null, calMonth = null, calSel = null;
+let fixtures = {}, series = null, calMonth = null, calSel = null, availDocs = {}, availLoaded = false;
+try { availDocs = JSON.parse(localStorage.getItem('baize_avail_v1') || '{}') || {}; } catch (e) { availDocs = {}; }
 try { fixtures = JSON.parse(localStorage.getItem(FXKEY) || '{}') || {}; } catch (e) { fixtures = {}; }
 try { series = JSON.parse(localStorage.getItem(SERKEY) || 'null'); } catch (e) { series = null; }
 const DEF_SERIES = { on: true, weekday: 2, time: '19:00', start: '2026-12-01', players: ['Paolo Gwizdak-Williams', 'Francis Pellegrino-Williams', 'Paul Calcott'] };
@@ -2645,7 +2671,10 @@ function saveSeries() { try { localStorage.setItem(SERKEY, JSON.stringify(series
 function fixtureOn(date) {
   const st = fixtures['d-' + date], s = ser(), isSeries = !!s.on && date >= s.start && dowOf(date) === +s.weekday;
   if (!isSeries && !(st && st.oneoff)) return null;
-  return { id: 'd-' + date, date, series: isSeries, time: (st && st.time) || s.time, note: (st && st.note) || '', avail: (st && st.avail) || {}, cancelled: !!(st && st.cancelled), oneoff: !!(st && st.oneoff) && !isSeries, movedTo: (st && st.movedTo) || '' };
+  const avail = {};
+  for (const [k, v] of Object.entries((st && st.avail) || {})) if (!signedIn() || !Object.values(MEMBERS).some(m => slug(m) === k)) avail[k] = v;
+  for (const [k, v] of Object.entries(availDocs[date] || {})) { if (v) avail[k] = v; else delete avail[k]; }
+  return { id: 'd-' + date, date, series: isSeries, time: (st && st.time) || s.time, note: (st && st.note) || '', avail, cancelled: !!(st && st.cancelled), oneoff: !!(st && st.oneoff) && !isSeries, movedTo: (st && st.movedTo) || '' };
 }
 function putFx(date, patch) {
   const id = 'd-' + date, rec = { ...(fixtures[id] || {}), ...patch, date };
@@ -2679,14 +2708,27 @@ function availPlan(f) {
   return { text: bits.join(' · '), play: k >= 2 ? play : r.slice(0, 3) };
 }
 function availButtons(f) {
-  return `<div class="avrow">${regulars().map(n => { const v = f.avail[slug(n)] || ''; return `<button class="avb ${v ? 'av-' + v : ''}" data-d="${f.date}" data-n="${esc(n)}" aria-label="${esc(short(n))}: ${v ? AV[v] : 'no answer'}. Tap to change.">${avatar(n)}<span>${esc(short(n).split(' ')[0])}</span><small>${v ? AV[v] : 'Tap to answer'}</small></button>`; }).join('')}</div>`;
+  return `<div class="avrow">${regulars().map(n => { const v = f.avail[slug(n)] || '', mine = signedIn() && canAnswer(n), ro = !canAnswer(n);
+    return `<button class="avb ${v ? 'av-' + v : ''}${mine ? ' mine' : ''}${ro ? ' ro' : ''}" data-d="${f.date}" data-n="${esc(n)}" ${ro ? 'aria-disabled="true"' : ''} aria-label="${esc(short(n))}: ${v ? AV[v] : 'no answer'}.${ro ? '' : ' Tap to change.'}">${mine ? '<em class="you">You</em>' : ''}${avatar(n)}<span>${esc(short(n).split(' ')[0])}</span><small>${v ? AV[v] : ro ? 'No answer yet' : 'Tap to answer'}</small></button>`; }).join('')}</div>`;
+}
+function migrateMyAnswers() {
+  const m = me(); if (!m) return; const k = slug(m), t = localToday();
+  for (const r of Object.values(fixtures)) if (r && r.date >= t && r.avail && r.avail[k] && !(availDocs[r.date] && k in availDocs[r.date])) setAvail(r.date, m, r.avail[k]);
+}
+function setAvail(date, name, v) {
+  const k = slug(name);
+  (availDocs[date] = availDocs[date] || {})[k] = v;
+  try { localStorage.setItem('baize_avail_v1', JSON.stringify(availDocs)); } catch (e) { }
+  enqueue('avail/' + date + '__' + k, { date, slug: k, name, v, at: new Date().toISOString() });
 }
 function bindAvail() {
   app.querySelectorAll('.avb').forEach(b => b.onclick = () => {
     const f = fixtureOn(b.dataset.d); if (!f) return;
+    if (!canAnswer(b.dataset.n)) { toast(`Only ${short(b.dataset.n).split(' ')[0]} can answer for ${short(b.dataset.n).split(' ')[0]}`); return; }
     const k = slug(b.dataset.n), order = ['', 'in', 'maybe', 'out'], nv = order[(order.indexOf(f.avail[k] || '') + 1) % 4];
-    const avail = { ...f.avail }; if (nv) avail[k] = nv; else delete avail[k];
-    putFx(f.date, { avail }); render();
+    if (signedIn()) setAvail(f.date, b.dataset.n, nv);
+    else { const avail = { ...f.avail }; if (nv) avail[k] = nv; else delete avail[k]; putFx(f.date, { avail }); }
+    render();
   });
 }
 function countdownCard() {
@@ -2750,7 +2792,7 @@ function renderCalendar() {
       <p class="note" style="margin:8px 0 0"><span class="key fx"></span> match night &nbsp; <span class="key fxc"></span> cancelled &nbsp; initials = who won the night</p></div>
     <div class="totals">${panel}</div>
     <section><p class="lbl"><span>Coming up</span></p><div class="list">${up.map(x => `<button class="mrow upn" data-d="${x.date}"><span class="badge" aria-hidden="true">${new Date(x.date + 'T12:00:00').getDate()}</span><span><span class="t">${esc(fxDate(x.date))} · ${fmtTime(x.time)}</span><span class="s">${esc(availPlan(x).text)}${x.note ? ' · ' + esc(x.note) : ''}</span></span><span class="d">${x.oneoff ? 'One-off' : ''}</span></button>`).join('') || '<div class="empty">No match nights planned. Add one, or switch on the weekly night in Match nights.</div>'}</div>
-      <p class="note">${s.on ? `Every ${DAYS[s.weekday]} at ${fmtTime(s.time)} from ${esc(fmtDay(s.start))}.` : 'Weekly match night is off.'} Tap a name to answer In, Maybe or Out; anyone can answer for anyone.</p></section>
+      <p class="note">${s.on ? `Every ${DAYS[s.weekday]} at ${fmtTime(s.time)} from ${esc(fmtDay(s.start))}.` : 'Weekly match night is off.'} ${signedIn() ? (me() ? 'Tap your own name to answer In, Maybe or Out.' : 'Only the players themselves can answer.') : 'Tap a name to answer In, Maybe or Out; anyone can answer for anyone.'}</p></section>
   </div>`;
   const shiftM = n => { const d = new Date(y, mo + n, 1, 12); calMonth = ld(d); render(); };
   document.getElementById('cpv').onclick = () => shiftM(-1);
@@ -2786,7 +2828,7 @@ function openFxEdit(date, isNew) {
 }
 function openFxMove(date) {
   const f = fixtureOn(date);
-  dlg.innerHTML = `<h2>Move this night</h2><p>From ${esc(fxDate(date, true))}. Answers so far move with it.</p>
+  dlg.innerHTML = `<h2>Move this night</h2><p>From ${esc(fxDate(date, true))}. ${signedIn() ? 'Everyone answers again for the new date.' : 'Answers so far move with it.'}</p>
     <label class="field"><span>New date</span><input type="date" id="md" min="${localToday()}" value="${addDays(date, 1)}"></label>
     <label class="field"><span>Start time</span><input type="time" id="mt" value="${esc(f.time)}"></label>
     <p class="note" id="merr" style="color:#f0a35c"></p>
@@ -2796,7 +2838,8 @@ function openFxMove(date) {
     const nd = document.getElementById('md').value, tm = document.getElementById('mt').value || f.time;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nd) || nd === date) { document.getElementById('merr').textContent = 'Pick a different date.'; return; }
     const ex = fixtureOn(nd); if (ex && !ex.cancelled) { document.getElementById('merr').textContent = 'There’s already a match night on that date.'; return; }
-    putFx(nd, ex && ex.series ? { cancelled: false, time: tm, note: f.note, avail: f.avail } : { oneoff: true, cancelled: false, time: tm, note: f.note, avail: f.avail, movedFrom: date });
+    const carry = signedIn() ? undefined : f.avail;
+    putFx(nd, ex && ex.series ? { cancelled: false, time: tm, note: f.note, avail: carry } : { oneoff: true, cancelled: false, time: tm, note: f.note, avail: carry, movedFrom: date });
     putFx(date, { cancelled: true, movedTo: nd });
     close(); calSel = nd; calMonth = nd.slice(0, 7) + '-01'; render(); toast('Moved to ' + fxDate(nd));
   };
