@@ -670,6 +670,106 @@ body.night .setup h2{color:#fff}
 .avb.mine{box-shadow:0 0 0 2px var(--gold),0 6px 18px #e5bd5c33}
 .avb .you{position:absolute;top:6px;right:8px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#231703;border-radius:99px;padding:1px 7px}
 .avb.ro{cursor:default}.avb.ro:active{transform:none}
+/* ================= Setup (premium) ================= */
+.setup.s2{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:150px}
+.s2 .sform{display:grid;gap:20px;min-width:0}
+.s2 .spv{display:none}
+@media(min-width:1000px){.setup.s2{grid-template-columns:minmax(0,640px) minmax(340px,1fr);column-gap:40px;align-items:start}.s2 .spv{display:block;position:sticky;top:96px}}
+.usual{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:var(--r-md);border:1px solid #e5bd5c66;background:radial-gradient(120% 160% at 0% 0%,#e5bd5c33,transparent 60%),linear-gradient(160deg,#1d3b2b,#0f251a);box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff14;min-height:72px}
+.usual .u-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f3d27a,#c9982f);color:#231703}
+.usual .u-ic .ic{width:22px;height:22px;fill:currentColor}
+.usual b{display:block;font:700 19px/1.2 Fraunces,serif;color:#fff}.usual small{display:block;color:var(--mute);font-size:13.5px;margin-top:3px}
+.usual .u-go{display:inline-flex;align-items:center;gap:4px;color:var(--gold);font-weight:700;font-size:15px}
+.usual:hover{border-color:var(--gold)}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc{display:grid;justify-items:start;gap:4px;text-align:left;padding:16px;border-radius:var(--r-md);border:1px solid var(--line);background:linear-gradient(180deg,#132f22,#0e251a);min-height:118px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .15s}
+.gc b{font:700 20px/1.15 Fraunces,serif;color:#fff}.gc small{color:var(--mute);font-size:13.5px}
+.gc-ic{height:30px;display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.gc-ic .b{width:18px;height:18px;border-radius:50%;box-shadow:inset -3px -3px 5px #0006,inset 2px 2px 3px #fff5}
+.gc-ic .b.r{background:#c8302a}.gc-ic .b.k{background:#1a1a1a}.gc-ic .b.p{background:#e98bb0}
+.gc-ic em{font:800 15px/1 'Inter Tight',sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7a6a,#c92a1e 70%);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;letter-spacing:-.04em;font-size:11px}
+.gc.std.sel{border-color:var(--gold);background:radial-gradient(130% 120% at 0% 0%,#e5bd5c30,transparent 60%),linear-gradient(180deg,#1b4630,#0f2a1d);box-shadow:0 0 0 1px #e5bd5c55,0 10px 30px #e5bd5c22}
+.gc.n9{background:linear-gradient(180deg,#17171b,#0d0d10);border-color:#34343c}
+.gc.n9.sel{border-color:#ff5a4a;background:radial-gradient(130% 120% at 0% 0%,#ff4d3d33,transparent 60%),linear-gradient(180deg,#221012,#0d0d10);box-shadow:0 0 0 1px #ff5a4a66,0 10px 30px #ff4d3d2a}
+.gc.sel::after{content:"✓";position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--gold);color:#231703}
+.gc.n9.sel::after{background:#ff5a4a;color:#fff}
+.gc:active{transform:scale(.985)}
+.splist{display:grid;gap:10px}
+.spc{display:grid;grid-template-columns:22px 22px 56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px 10px 8px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:radial-gradient(120% 160% at 0% 50%,color-mix(in srgb,var(--c) 22%,transparent),transparent 55%),linear-gradient(180deg,#132f22,#0e251a);box-shadow:var(--sh-1);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .2s;position:relative}
+.spc.drag{z-index:5;transition:none;box-shadow:0 20px 50px #000b,0 0 0 2px var(--c)}
+.spc .pos{font:700 20px Fraunces,serif;color:var(--c);text-align:center}
+.sp-h{display:grid;gap:3px;justify-items:center;cursor:grab;touch-action:none;padding:10px 2px;opacity:.7}
+.sp-h i{width:12px;height:2px;border-radius:2px;background:#cfd8d2}
+.sp-h:active{cursor:grabbing}
+.sp-av{padding:0;border:0;background:none;min-height:0;border-radius:50%;box-shadow:0 0 0 2px #0b2017,0 0 0 4px var(--c);width:56px;height:56px}
+.sp-av .av{width:56px;height:56px}
+.sp-empty{background:#ffffff14 !important;color:#cfd8d2;font-size:26px}
+.sp-m{min-width:0;display:grid;gap:4px}
+.sp-m input{background:transparent;border:0;border-bottom:1px dashed #ffffff2a;border-radius:0;padding:4px 0;font:700 18px/1.2 'Inter Tight',sans-serif;color:#fff;min-height:0;width:100%}
+.sp-m input:focus{outline:none;border-bottom-color:var(--c)}
+.sp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12.5px;color:var(--mute)}
+.sp-form{display:inline-flex;gap:3px}.sp-form .fm{font-size:10.5px;padding:2px 6px}
+.sp-avl{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#ffffff14;color:#cfd8d2}
+.sp-avl.av-in{background:#2f9e5f;color:#fff}.sp-avl.av-maybe{background:#d8a23a;color:#231703}.sp-avl.av-out{background:#8a2b2b;color:#fff}
+.sp-mv{display:grid;gap:6px}.sp-mv .mv{width:40px;height:34px;min-height:0;padding:0;font-size:15px}
+.spc.flip{animation:spflip .38s ease-in both}
+.spc.deal{animation:spdeal .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spflip{to{transform:rotateX(90deg) scale(.96);opacity:.2}}
+@keyframes spdeal{from{transform:rotateX(-90deg) translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+#shuf{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.rot{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r-md);background:#00000026;border:1px solid var(--line)}
+.rot-k{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.rot-r{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px}
+.rot-r>b{font-size:13px;color:var(--mute);font-weight:600}
+.rot-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rc{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff14;font-size:13px;font-weight:600}
+.rc .av{width:24px;height:24px;font-size:10px}
+.rc.brk{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.ra{font-style:normal;color:var(--faint,#7d8a83);font-size:12px}
+.redsbox{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:12px 14px;border-radius:var(--r-md);background:linear-gradient(160deg,#16523a,#0c3324);border:1px solid #2a6b4d;box-shadow:inset 0 2px 12px #0006}
+.rb-r{display:grid;gap:8px;min-width:0}
+.rack{width:120px;height:92px}
+.rack .rb{fill:#ffffff12;stroke:#ffffff26;stroke-width:1;transition:fill .25s}
+.rack .rb.on{fill:#c8302a;stroke:#7a1410}
+.rack .rs{fill:#fff;opacity:.55}
+#rpts{font-size:18px;color:#fff}
+.tline{font-size:13.5px;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+.tline.league{color:#8fe0b0}.tline .ic{width:16px;height:16px}
+.spv{border-radius:var(--r-lg,22px);padding:22px;border:1px solid #e5bd5c55;background:radial-gradient(120% 90% at 50% 0%,#e5bd5c26,transparent 60%),linear-gradient(170deg,#1b3d2b,#0c2016 80%);box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff14}
+.spv-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.spv h3{font:700 28px/1.1 Fraunces,serif;margin:6px 0 18px;color:#fff}
+.spv-ps{display:flex;justify-content:center;align-items:flex-start;gap:10px}
+.spv-p{display:grid;justify-items:center;gap:6px;text-align:center;min-width:0;flex:1}
+.spv-p .av{box-shadow:0 0 0 3px #0b2017,0 0 0 5px var(--c),0 10px 24px #000a}
+.spv-p b{font-size:15px;color:#fff}.spv-p small{font-size:12px;color:var(--mute)}
+.spv .vs{align-self:center;margin-top:-28px;font:italic 700 18px Fraunces,serif;color:var(--gold)}
+.spv-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 10px}
+.spv-f div{background:#00000030;border:1px solid #ffffff12;border-radius:14px;padding:10px;text-align:center}
+.spv-f b{display:block;font:700 20px Fraunces,serif;color:#fff}.spv-f small{font-size:11.5px;color:var(--mute)}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#07170fcc,#07170ff5 40%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #e5bd5c33}
+.sb-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.sb-s{min-width:0;display:grid}.sb-s b{font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-err{font-size:13px;color:#f0a35c}.sb-err:empty{display:none}
+.sbar #go{min-height:56px;font-size:18px;padding:0 26px;display:inline-flex;align-items:center;gap:8px}
+.sbar #cancel{min-height:56px}
+@media(max-width:560px){.sb-in{grid-template-columns:auto minmax(0,1fr)}.sb-s{grid-column:1/-1}.sbar #go{width:100%;justify-content:center}.spc{grid-template-columns:16px 48px minmax(0,1fr) auto;gap:9px}.spc .pos{display:none}.sp-av,.sp-av .av{width:48px;height:48px}.rot-r{grid-template-columns:1fr;gap:6px}.sp-m input{font-size:15.5px}.sp-mv .mv{width:36px;height:32px}.redsbox{grid-template-columns:90px minmax(0,1fr)}.rack{width:90px;height:70px}.gc{min-height:108px;padding:14px}.gc b{font-size:18px}.usual{grid-template-columns:auto minmax(0,1fr)}.usual .u-go{display:none}}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.pk{display:grid;justify-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1px solid var(--line);background:#ffffff08;min-height:0}
+.pk .av{box-shadow:0 0 0 2px #0b2017,0 0 0 4px var(--c)}
+.pk b{font-size:14px}.pk small{font-size:11.5px;color:var(--mute)}
+.pk.sel{border-color:var(--gold);background:#e5bd5c1c}
+.pknew{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+body.night .usual{background:radial-gradient(120% 160% at 0% 0%,#ff4d3d26,transparent 60%),linear-gradient(160deg,#1b1b21,#101013);border-color:#ff5a4a55}
+body.night .usual .u-ic{background:linear-gradient(180deg,#ff7a6a,#c92a1e);color:#fff}body.night .usual .u-go{color:#ff7a6a}
+body.night .spc{background:radial-gradient(120% 160% at 0% 50%,color-mix(in srgb,var(--c) 18%,transparent),transparent 55%),linear-gradient(180deg,#19191d,#111114);border-color:#34343c}
+body.night .sp-av{box-shadow:0 0 0 2px #0a0a0c,0 0 0 4px var(--c)}
+body.night .rot{background:#ffffff06;border-color:#2a2a31}
+body.night .gc.std{background:linear-gradient(180deg,#19191d,#111114);border-color:#34343c}
+body.night .spv{border-color:#ff5a4a55;background:radial-gradient(120% 90% at 50% 0%,#ff4d3d22,transparent 60%),linear-gradient(170deg,#1c1c21,#0c0c0f 80%)}
+body.night .spv-k,body.night .spv .vs{color:#ff7a6a}
+body.night .sbar #cancel{background:#1b1b21;border-color:#34343c;color:#e8e8ee}
+body.night .sbar{background:linear-gradient(180deg,#0a0a0ccc,#0a0a0cf5 40%);border-top-color:#ff5a4a44}
+@media (prefers-reduced-motion:reduce){.spc,.spc.flip,.spc.deal{animation:none!important;transition:none}.rack .rb{transition:none}}
 </style>
 <script>
 /* Baize Club web: the app talks to window.claude.use(name). Here that is backed by Firebase. */
@@ -1316,23 +1416,66 @@ function undo() {
 }
 
 function ps0guest() { return setup.type === 'league' && setup.players.slice(0, setup.mode).some(n => n && n.trim() && !allPlayerNames().some(k => same(k, n.trim()))); }
+const SDEF = ['#e5bd5c', '#5aa9e6', '#e98bb0'];
+const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+let setupDeal = false, setupPts = null;
+function tonightFx() { try { const f = fixtureOn(localToday()); return f && !f.cancelled ? f : null; } catch (e) { return null; } }
+function usualPlan() {
+  const f = tonightFx();
+  let ps = f ? availPlan(f).play.slice() : regulars().slice(0, 3);
+  if (ps.length < 2) ps = ['Paolo Gwizdak-Williams', 'Francis Pellegrino-Williams', 'Paul Calcott'];
+  ps = ps.slice(0, 3);
+  const key = a => a.map(n => String(n).toLowerCase().trim()).sort().join('|');
+  const last = allSessions().filter(x => !x.live && Array.isArray(x.players) && x.players.length === ps.length && key(x.players) === key(ps) && summary(x).frames.length)
+    .sort((a, b) => String(b.started).localeCompare(String(a.started)))[0];
+  if (last) { const lp = last.players.map(n => ps.find(p => same(p, n)) || n); ps = lp.slice(1).concat(lp.slice(0, 1)); }
+  return { ps, day: DAYN[+((ser() || {}).weekday)] || 'night' };
+}
+function rackSvg(r) {
+  let out = '', k = 0; const R = 9, dx = 19, dy = 16.5;
+  for (let row = 0; row < 5; row++) for (let c = 0; c <= row; c++) {
+    const x = 60 - row * dx / 2 + c * dx, y = 12 + row * dy, on = k < r;
+    out += `<circle cx="${x}" cy="${y}" r="${R}" class="${on ? 'rb on' : 'rb'}" style="transition-delay:${k * 18}ms"/>${on ? `<circle cx="${x - 3}" cy="${y - 3}" r="2.6" class="rs"/>` : ''}`; k++;
+  }
+  return `<svg class="rack" viewBox="0 0 120 92" aria-hidden="true">${out}</svg>`;
+}
+function setupSummary(n) {
+  const g9 = setup.game === '900';
+  return [g9 ? 'Snooker 900' : 'Standard', n === 3 ? '3-way' : '1v1', g9 ? (setup.fmt === 'timed' ? setup.mins + '-min frames' : 'Best of ' + setup.bestOf) : setup.reds + ' reds', setup.type === 'league' ? 'League' : 'Friendly'].join(' · ');
+}
 function renderSetup() {
   document.getElementById('hdr').textContent = 'New session';
-  const n = setup.mode;
-  app.innerHTML = `<div class="setup">
+  const n = setup.mode, g9 = setup.game === '900', tf = tonightFx();
+  const z = currentSeason(), kp = period; period = z ? 'season:' + z.id : 'all'; let lr = []; try { lr = leagueRows(allSessions()); } catch (e) { } period = kp;
+  const col = (nm, i) => colourOf(nm) || SDEF[i % 3];
+  const up = usualPlan();
+  const card = i => {
+    const nm = (setup.players[i] || '').trim(), r = nm ? lr.findIndex(q => same(q.name, nm)) : -1, known = nm && allPlayerNames().some(k => same(k, nm));
+    const av = tf && nm && regulars().some(x => same(x, nm)) ? (tf.avail[slug(nm)] || '') : null;
+    const meta = !nm ? 'Tap the circle to pick a player' : !known ? 'New player · added when you start' : [r >= 0 ? `${ordN(r + 1)} in ${z ? 'the season' : 'the league'}` : 'Not on the table yet', ''].filter(Boolean).join('');
+    return `<div class="spc${setupDeal ? ' deal' : ''}" data-i="${i}" style="--c:${col(nm, i)};animation-delay:${i * 90}ms">
+      <span class="sp-h" data-i="${i}" aria-hidden="true" title="Drag to reorder"><i></i><i></i><i></i></span>
+      <span class="pos num">${i + 1}</span>
+      <button class="sp-av" data-i="${i}" aria-label="Choose player ${i + 1}">${nm ? avatar(nm) : `<span class="av sp-empty">+</span>`}</button>
+      <div class="sp-m"><input type="text" id="p${i}" list="pnames" value="${esc(setup.players[i] || '')}" placeholder="Player ${i + 1}" autocomplete="off" aria-label="Player ${i + 1} name">
+        <div class="sp-meta"><span>${esc(meta)}</span>${known ? `<span class="sp-form">${formOf(nm)}</span>` : ''}${av !== null ? `<em class="sp-avl ${av ? 'av-' + av : ''}">${av ? AV[av] : 'No answer'}</em>` : ''}</div></div>
+      <div class="sp-mv"><button class="mv" data-i="${i}" data-d="-1" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>↑</button><button class="mv" data-i="${i}" data-d="1" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}>↓</button></div></div>`;
+  };
+  const pts = setup.reds * 8 + 27;
+  app.innerHTML = `<div class="setup s2"><div class="sform">
     <h2>Rack them up</h2>
-    <div class="field"><span>Game</span><div class="seg" id="game">
-      <button data-v="standard" class="${setup.game === 'standard' ? 'sel' : ''}">Standard</button><button data-v="900" class="${setup.game === '900' ? 'sel' : ''}">Snooker 900</button></div></div>
+    <button class="usual" id="usual"><span class="u-ic">${ic('star')}</span><span class="u-t"><b>Usual ${esc(up.day)}</b><small>${esc(up.ps.map(p => short(p).split(' ')[0]).join(', '))} · 15 reds · League · ${esc(short(up.ps[0]).split(' ')[0])} breaks</small></span><span class="u-go">Start ${ic('next')}</span></button>
+    <div class="field"><span>Game</span><div class="gcards" id="game">
+      <button data-v="standard" class="gc std ${!g9 ? 'sel' : ''}"><span class="gc-ic"><i class="b r"></i><i class="b k"></i><i class="b p"></i></span><b>Standard</b><small>Classic rules · no clock</small></button>
+      <button data-v="900" class="gc n9 ${g9 ? 'sel' : ''}"><span class="gc-ic"><em>900</em></span><b>Snooker 900</b><small>Timed frames · shot clock</small></button></div></div>
     <div class="field"><span>Players</span><div class="seg" id="mode">
       <button data-v="3" class="${n === 3 ? 'sel' : ''}">3-way</button><button data-v="2" class="${n === 2 ? 'sel' : ''}">1v1</button></div></div>
-    <div class="field"><span>Line-up for frame 1 (player 1 breaks). Use the arrows to change the order.</span>
-      ${Array.from({ length: n }, (_, i) => `<div class="prow"><span class="pos num">${i + 1}</span><input type="text" id="p${i}" list="pnames" value="${esc(setup.players[i] || '')}" placeholder="Player ${i + 1}" autocomplete="off">
-        <button class="mv" data-i="${i}" data-d="-1" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>↑</button><button class="mv" data-i="${i}" data-d="1" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}>↓</button></div>`).join('')}
-      <datalist id="pnames">${allPlayerNames().map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>
-      <span class="note">Tap a name box to pick any player, or type a new name for someone stepping in. New players are added automatically.</span>
-      <div class="seg"><button id="shuf">Shuffle the line-up</button></div>
-      <span class="note" id="prev"></span></div>
-    ${setup.game === '900' ? `
+    <div class="field"><span>Line-up for frame 1 · player 1 breaks. Drag the handle or use the arrows to reorder.</span>
+      <div class="splist" id="splist">${Array.from({ length: n }, (_, i) => card(i)).join('')}</div>
+      <datalist id="pnames">${allPlayerNames().map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist>
+      <div class="seg"><button id="shuf">${ic('undo')} Shuffle the line-up</button></div>
+      <div class="rot" id="prev"></div></div>
+    ${g9 ? `
     <div class="field"><span>Match format</span><div class="seg" id="fmt">
       <button data-v="timed" class="${setup.fmt === 'timed' ? 'sel' : ''}">Timed</button><button data-v="bestof" class="${setup.fmt === 'bestof' ? 'sel' : ''}">Best of frames</button></div></div>
     ${setup.fmt === 'timed' ? `<div class="field"><span>Frame length (minutes)</span><div class="seg" id="mins">
@@ -1344,41 +1487,81 @@ function renderSetup() {
     <div class="field"><span>Shot clock</span><div class="seg" id="shot">
       ${[0, 20, 30, 60].map(v => `<button data-v="${v}" class="${setup.shot === v ? 'sel' : ''}">${v ? v + 's' : 'Off'}</button>`).join('')}</div>
       ${setup.fmt === 'timed' && !setup.shot ? `<label class="chk"><input type="checkbox" id="crunch" ${setup.crunch ? 'checked' : ''}> Crunch time: 30-second shot clock in the last 5 minutes</label>` : ''}</div>`
-    : `<div class="field"><span>Reds per frame</span><div class="seg" id="reds">
+    : `<div class="field"><span>Reds per frame</span><div class="redsbox">${rackSvg(setup.reds)}<div class="rb-r"><div class="seg" id="reds">
       ${[0, 3, 6, 10, 12, 15].map(r => `<button data-v="${r}" class="${setup.reds === r ? 'sel' : ''}">${r}</button>`).join('')}</div>
-      <span class="note">${setup.reds * 8 + 27} points on the table to start.</span></div>`}
+      <span class="note"><b class="num" id="rpts">${pts}</b> points on the table to start</span></div></div></div>`}
     <div class="field"><span>Match type</span><div class="seg" id="type">
-      <button data-v="league" class="${setup.type === 'league' ? 'sel' : ''}">League</button><button data-v="friendly" class="${setup.type === 'friendly' ? 'sel' : ''}">Friendly</button></div></div>
+      <button data-v="league" class="${setup.type === 'league' ? 'sel' : ''}">League</button><button data-v="friendly" class="${setup.type === 'friendly' ? 'sel' : ''}">Friendly</button></div>
+      <span class="tline ${setup.type}">${setup.type === 'league' ? ic('check') + ' Counts for league points' : '○ Doesn’t count for the table'}</span></div>
     <div class="field"><span>Handicap</span><div class="seg" id="hc"><button data-v="0" class="${!setup.hcap ? 'sel' : ''}">Off</button><button data-v="1" class="${setup.hcap ? 'sel' : ''}">Head starts</button></div>
       ${setup.hcap ? `${setup.players.slice(0, n).map((nm, i) => `<div class="prow" style="grid-template-columns:minmax(0,1fr) 48px 64px 48px"><span>${esc(short(nm || 'Player ' + (i + 1)))}</span><button class="hcm" data-i="${i}" aria-label="Less">−</button><b class="num" style="text-align:center;font-size:22px">${setup.start[i] || 0}</b><button class="hcp" data-i="${i}" aria-label="More">+</button></div>`).join('')}
       <div class="seg"><button id="hcs">Suggest from recent form</button></div><span class="note">Each player starts every frame with this many points. League points are scored as normal.</span>` : ''}</div>
     <p class="note" id="guest" style="color:var(--gold)" ${ps0guest() ? '' : 'hidden'}>Someone new is playing. Pick Friendly if it shouldn’t count for the league.</p>
-    <p class="note">${setup.game === '900' ? 'League points are the same as Standard, per frame. ' : ''}${n === 3 ? 'Each frame: 1st 3 pts, 2nd 2 pts, 3rd 1 pt, +1 for the frame\'s highest break. The breaker moves on and the order flips every frame.' : 'Each frame: winner 1 pt. +1 for the highest break of the match.'}</p>
-    <p id="err" class="note" style="color:#f0a35c"></p>
-    <div class="end"><button id="cancel">Back</button><button class="primary" id="go" style="min-height:60px;font-size:18px;flex:1">Break off</button></div>
+    <p class="note">${g9 ? 'League points are the same as Standard, per frame. ' : ''}${n === 3 ? 'Each frame: 1st 3 pts, 2nd 2 pts, 3rd 1 pt, +1 for the frame\'s highest break. The breaker moves on and the order flips every frame.' : 'Each frame: winner 1 pt. +1 for the highest break of the match.'}</p>
+    </div>
+    <aside class="spv" id="spv"></aside>
+    <div class="sbar"><div class="sb-in"><div class="sb-s"><b id="sbs">${esc(setupSummary(n))}</b><span id="err" class="sb-err"></span></div>
+      <button id="cancel">Back</button><button class="primary" id="go">${ic('play')} Walk on</button></div></div>
   </div>`;
+  setupDeal = false;
   const keep = () => { for (let i = 0; i < n; i++) setup.players[i] = document.getElementById('p' + i).value; };
+  const previewCard = () => {
+    const ps = Array.from({ length: n }, (_, i) => (setup.players[i] || '').trim() || `Player ${i + 1}`);
+    const facts = g9 ? [[setup.fmt === 'timed' ? setup.mins + ' min' : 'Best of ' + setup.bestOf, setup.fmt === 'timed' ? 'Frames' : 'Match'], [setup.shot ? setup.shot + 's' : setup.crunch && setup.fmt === 'timed' ? 'Crunch' : 'Off', 'Shot clock'], [setup.type === 'league' ? 'League' : 'Friendly', 'Type']]
+      : [[setup.reds, 'Reds'], [pts, 'On the table'], [setup.type === 'league' ? 'League' : 'Friendly', 'Type']];
+    document.getElementById('spv').innerHTML = `<div class="spv-k">${g9 ? 'Snooker 900' : 'The Baize Club'} · ${n === 3 ? '3-way' : '1v1'}</div><h3>Tonight’s match</h3>
+      <div class="spv-ps" style="--n:${n}">${ps.map((p, i) => `${i ? '<span class="vs">v</span>' : ''}<div class="spv-p" style="--c:${col(p, i)}">${avatar(p, true)}<b>${esc(short(p))}</b><small>${i === 0 ? 'Breaks off' : ordN(i + 1) + ' to play'}</small></div>`).join('')}</div>
+      <div class="spv-f">${facts.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+      ${setup.hcap && setup.start.slice(0, n).some(v => v) ? `<p class="note">Head starts: ${ps.map((p, i) => esc(short(p)) + ' ' + (setup.start[i] || 0)).join(' · ')}</p>` : ''}
+      <p class="note">${setup.type === 'league' ? (z ? esc(z.name) + ' · counts for the table' : 'Counts for the league table') : 'Friendly · not on the table'}</p>`;
+  };
   const preview = () => {
     for (let i = 0; i < n; i++) setup.players[i] = document.getElementById('p' + i).value;
     const gh = document.getElementById('guest'); if (gh) gh.hidden = !ps0guest();
-    const ps = Array.from({ length: n }, (_, i) => short(document.getElementById('p' + i).value.trim() || `Player ${i + 1}`));
-    document.getElementById('prev').textContent = [1, 2, 3].slice(0, n === 3 ? 3 : 2).map(f => `Frame ${f}: ${E.orderForFrame(f, n).map(p => ps[p]).join(' → ')}`).join(' · ');
+    const ps = Array.from({ length: n }, (_, i) => document.getElementById('p' + i).value.trim() || `Player ${i + 1}`);
+    document.getElementById('prev').innerHTML = `<small class="rot-k">Break order</small>` + [1, 2, 3].slice(0, n === 3 ? 3 : 2).map(f => `<div class="rot-r"><b>Frame ${f}</b><span class="rot-c">${E.orderForFrame(f, n).map((p, k) => `<span class="rc${k === 0 ? ' brk' : ''}" style="--c:${col(ps[p], p)}">${avatar(ps[p])}<span>${esc(short(ps[p]).split(' ')[0])}</span></span>`).join('<i class="ra">→</i>')}</span></div>`).join('');
+    previewCard();
   };
   preview();
-  for (let i = 0; i < n; i++) document.getElementById('p' + i).oninput = preview;
+  if (!g9 && setupPts !== null && setupPts !== pts && !calm()) { const el = document.getElementById('rpts'), from = setupPts, to = pts, t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / 380); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
+  setupPts = g9 ? null : pts;
+  for (let i = 0; i < n; i++) { const inp = document.getElementById('p' + i); inp.oninput = preview; inp.onchange = () => { keep(); const c = app.querySelector(`.spc[data-i="${i}"]`), t = document.createElement('div'); t.innerHTML = card(i); const nc = t.firstElementChild; if (!c || !nc) return; c.style.cssText = nc.style.cssText; c.querySelector('.sp-av').innerHTML = nc.querySelector('.sp-av').innerHTML; c.querySelector('.sp-meta').innerHTML = nc.querySelector('.sp-meta').innerHTML; }; }
+  const move = (i, j) => { const a = setup.players.slice(0, n); const [m] = a.splice(i, 1); a.splice(j, 0, m); setup.players.splice(0, n, ...a); };
   app.querySelectorAll('.mv').forEach(b => b.onclick = () => { keep(); const i = +b.dataset.i, j = i + +b.dataset.d; [setup.players[i], setup.players[j]] = [setup.players[j], setup.players[i]]; renderSetup(); });
-  document.getElementById('shuf').onclick = () => { keep(); const a = setup.players.slice(0, n); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } setup.players.splice(0, n, ...a); renderSetup(); };
+  app.querySelectorAll('.sp-h').forEach(h => h.onpointerdown = e => {
+    e.preventDefault(); keep();
+    const cardEl = h.closest('.spc'), list = [...app.querySelectorAll('.spc')], i = list.indexOf(cardEl), y0 = e.clientY, H = cardEl.offsetHeight + 10; let to = i;
+    cardEl.classList.add('drag'); try { h.setPointerCapture(e.pointerId); } catch (er) { }
+    h.onpointermove = ev => {
+      const dy = ev.clientY - y0; cardEl.style.transform = `translateY(${dy}px) scale(1.02)`; to = Math.max(0, Math.min(n - 1, i + Math.round(dy / H)));
+      list.forEach((c, k) => { if (c === cardEl) return; let s = 0; if (i < to && k > i && k <= to) s = -H; if (i > to && k < i && k >= to) s = H; c.style.transform = s ? `translateY(${s}px)` : ''; });
+    };
+    h.onpointerup = h.onpointercancel = () => { h.onpointermove = h.onpointerup = h.onpointercancel = null; if (to !== i) move(i, to); renderSetup(); };
+  });
+  app.querySelectorAll('.sp-av').forEach(b => b.onclick = () => { keep(); pickPlayer(+b.dataset.i, n); });
+  document.getElementById('shuf').onclick = () => {
+    keep();
+    const doIt = () => { const a = setup.players.slice(0, n); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } setup.players.splice(0, n, ...a); setupDeal = true; renderSetup(); };
+    if (calm()) return doIt();
+    app.querySelectorAll('.spc').forEach((c, k) => { c.style.animationDelay = k * 60 + 'ms'; c.classList.add('flip'); });
+    setTimeout(doIt, 380);
+  };
+  document.getElementById('usual').onclick = () => {
+    const u = usualPlan();
+    setup.mode = u.ps.length; setup.players.splice(0, u.ps.length, ...u.ps); setup.game = 'standard'; setup.reds = 15; setup.type = 'league'; setup.hcap = false;
+    renderSetup(); document.getElementById('go').click();
+  };
   app.querySelectorAll('#mode button').forEach(b => b.onclick = () => { keep(); setup.mode = +b.dataset.v; renderSetup(); });
   app.querySelectorAll('#hc button').forEach(b => b.onclick = () => { keep(); setup.hcap = b.dataset.v === '1'; if (setup.hcap && !setup.start.some(v => v)) setup.start = suggestHeadStarts(setup.players.slice(0, n).map(x => x.trim())); renderSetup(); });
   app.querySelectorAll('.hcm,.hcp').forEach(b => b.onclick = () => { keep(); const i = +b.dataset.i; setup.start[i] = Math.max(0, Math.min(100, (setup.start[i] || 0) + (b.classList.contains('hcp') ? 5 : -5))); renderSetup(); });
   const hcs = document.getElementById('hcs'); if (hcs) hcs.onclick = () => { keep(); setup.start = suggestHeadStarts(setup.players.slice(0, n).map(x => x.trim())); renderSetup(); };
-  app.querySelectorAll('#game button').forEach(b => b.onclick = () => { keep(); setup.game = b.dataset.v; renderSetup(); });
+  app.querySelectorAll('#game button').forEach(b => b.onclick = () => { keep(); setup.game = b.dataset.v; render(); });
   app.querySelectorAll('#fmt button').forEach(b => b.onclick = () => { keep(); setup.fmt = b.dataset.v; renderSetup(); });
   app.querySelectorAll('#mins button').forEach(b => b.onclick = () => { keep(); setup.mins = +b.dataset.v; renderSetup(); });
   app.querySelectorAll('#bo button').forEach(b => b.onclick = () => { keep(); setup.bestOf = +b.dataset.v; renderSetup(); });
   app.querySelectorAll('#shot button').forEach(b => b.onclick = () => { keep(); setup.shot = +b.dataset.v; renderSetup(); });
   const mc = document.getElementById('minsc'); if (mc) mc.onchange = () => { const v = Math.round(+mc.value); if (v >= 1 && v <= 180) { keep(); setup.mins = v; renderSetup(); } };
-  const cr = document.getElementById('crunch'); if (cr) cr.onchange = () => { setup.crunch = cr.checked; };
+  const cr = document.getElementById('crunch'); if (cr) cr.onchange = () => { setup.crunch = cr.checked; previewCard(); };
   app.querySelectorAll('#reds button').forEach(b => b.onclick = () => { keep(); setup.reds = +b.dataset.v; renderSetup(); });
   app.querySelectorAll('#type button').forEach(b => b.onclick = () => { keep(); setup.type = b.dataset.v; renderSetup(); });
   document.getElementById('go').onclick = () => {
@@ -1396,6 +1579,24 @@ function renderSetup() {
     view = 'match'; persist(); render(); showWalkOn();
   };
   document.getElementById('cancel').onclick = () => { view = 'home'; render(); };
+}
+function pickPlayer(i, n) {
+  const names = allPlayerNames(), cur = setup.players.slice(0, n).map(x => (x || '').trim());
+  dlg.innerHTML = `<h2>Player ${i + 1}</h2><p class="note">${i === 0 ? 'Breaks off in frame 1.' : 'Pick who plays in this spot.'}</p>
+    <div class="pkgrid">${names.map(nm => { const k = cur.findIndex(c => same(c, nm)); return `<button class="pk${k === i ? ' sel' : ''}" data-n="${esc(nm)}" style="--c:${colourOf(nm) || 'var(--gold)'}">${avatar(nm, true)}<b>${esc(short(nm))}</b><small>${k === i ? 'In this spot' : k >= 0 ? 'Swap with spot ' + (k + 1) : '&nbsp;'}</small></button>`; }).join('')}</div>
+    <div class="pknew"><input type="text" id="pkn" placeholder="Someone new…" autocomplete="off" aria-label="New player name"><button id="pka">Add</button></div>
+    <div class="end"><button id="x">Cancel</button></div>`;
+  const choose = nm => {
+    nm = String(nm || '').trim(); if (!nm) return;
+    const k = cur.findIndex(c => same(c, nm));
+    if (k >= 0 && k !== i) setup.players[k] = setup.players[i];
+    setup.players[i] = nm; close(); renderSetup();
+  };
+  dlg.querySelectorAll('.pk').forEach(b => b.onclick = () => choose(b.dataset.n));
+  document.getElementById('pka').onclick = () => choose(document.getElementById('pkn').value);
+  document.getElementById('pkn').onkeydown = e => { if (e.key === 'Enter') choose(e.target.value); };
+  document.getElementById('x').onclick = close;
+  shade.classList.add('show');
 }
 
 let lastScores = {}, lastScoreKey = '';
