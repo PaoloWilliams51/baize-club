@@ -565,7 +565,7 @@ body.night #dlg .primary{background:linear-gradient(180deg,#ff5a4a,#c92a1e);bord
 /* last night (navy) */
 .hx-last{background:radial-gradient(120% 120% at 0% 0%,#3d7be044 0%,transparent 55%),linear-gradient(160deg,#16294f,#0c1630 75%);border:1px solid #3d7be066}
 .hx-last .hx-k{color:#9cc0ff}.hx-last .hx-sub{color:#c9d8f5;margin-top:6px}
-.hx-lrow{display:flex;gap:16px;align-items:center}
+.hx-lrow{display:flex;gap:16px;align-items:center}.hx-bav{flex:none;display:block;line-height:0}.hx-lrow>div{flex:1 1 auto;min-width:0}.hx-lrow h3{overflow-wrap:anywhere}
 .hx-bav .av{width:84px;height:84px;font-size:30px;box-shadow:0 0 0 3px #0c1630,0 0 0 6px #9cc0ff}
 .hx-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .hx-chips span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:#ffffff14;color:#eef2ff}
@@ -937,6 +937,29 @@ em.ur{color:#f0b0ff}em.ra{color:#ffd36a}em.co{color:#9fb0dc}
   .hx-dash{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"t t c" "l r c" "k k k" "s s s" "n n n"}
   .hd-n .list{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+.lgchip{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:2px 10px;border-radius:99px;border:1px solid #e5bd5c66;background:#e5bd5c14;color:var(--gold);font-size:13.5px;font-weight:600;vertical-align:1px}.lgchip .ic{width:12px;height:12px;fill:currentColor}
+.freechip{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:99px;background:#ffffff12;color:#cfd8d2;margin-left:4px}
+.prem .pk,.prem-card .pk{justify-self:start;display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:linear-gradient(180deg,#f3d27a,#c9982f);color:#231703}
+.plist{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}.plist li{display:flex;gap:8px;align-items:center;color:#eef3ef;font-size:15px}.plist .ic{width:16px;height:16px;fill:#7be38a;flex:none}
+.prem-card{border-color:#e5bd5c66!important;background:radial-gradient(120% 120% at 0% 0%,#e5bd5c22,transparent 55%),linear-gradient(160deg,#1d3b2b,#0f251a)!important}
+#ptour{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));background:radial-gradient(90% 55% at 50% 0%,#1d6a48 0%,#0b2117 70%);color:#f3efe4;overflow:auto}
+#ptour .pt-in{width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
+#ptour .pt-top{display:flex;align-items:center;gap:10px}#ptour .pk{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:linear-gradient(180deg,#f3d27a,#c9982f);color:#231703;display:inline-block}
+#ptour .pt-step{font-size:14px;color:#b8c6bd}#ptour .pt-x{margin-left:auto;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+.pt-phone{position:relative;align-self:center;justify-self:center;width:min(230px,58vw);border-radius:28px;padding:6px;background:#111;box-shadow:0 22px 44px #0009}
+.pt-phone img{display:block;width:100%;height:min(340px,42vh);object-fit:cover;object-position:top;border-radius:22px}
+.pt-tag{position:absolute;top:16px;right:-10px;transform:rotate(8deg);background:#d9382c;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
+#ptour .pt-slide{display:flex;flex-direction:column;gap:14px}#ptour .pt-txt small{color:#e5bd5c;font-weight:700;font-size:14px}
+#ptour .pt-txt h2{margin:4px 0 6px;font:700 26px/1.12 Fraunces,Georgia,serif;color:#fff}#ptour .pt-txt p{margin:0;font-size:15.5px;line-height:1.5;color:#d6e2db}
+#ptour .pt-dots{display:flex;justify-content:center;gap:4px}#ptour .pt-dots button{width:26px;height:26px;min-height:0;padding:0;border:0;background:none;position:relative}
+#ptour .pt-dots button::after{content:"";position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:99px;background:#ffffff4d}#ptour .pt-dots button.on::after{left:0;width:26px;background:#e5bd5c}
+#ptour .pt-nav{display:flex;gap:10px}#ptour .pt-nav button{min-height:50px}#ptour .pt-back{flex:0 0 auto;padding:0 18px}#ptour .pt-back:disabled{opacity:.4}#ptour .pt-next{flex:1 1 auto;font-size:17px}
+#ptour .pt-note{margin:0;text-align:center;font-size:13px;color:#b8c6bd}#ptour .pt-skip{align-self:center;color:#e5bd5c}
+.lk-card{max-width:760px;justify-self:center;width:100%;display:flex!important;flex-wrap:wrap;gap:22px;align-items:center}.lk-card>div:last-child{flex:1 1 280px;min-width:0}.lk-card .pt-phone{flex:0 0 auto}
+.acc-code{display:grid;gap:4px;text-align:center;padding:14px;border-radius:16px;border:1px dashed #e5bd5c88;background:#e5bd5c10;margin:10px 0}.acc-code b{font:800 30px/1.1 'Inter Tight',sans-serif;letter-spacing:.2em;color:var(--gold)}.acc-code small{color:var(--mute)}
+.acc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid var(--line)}.acc-row .ic{width:14px;height:14px;fill:var(--gold)}
+.fbadge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:linear-gradient(180deg,#f3d27a,#c9982f);color:#231703}.fbadge .ic{width:12px;height:12px;fill:currentColor}
+.lgchip .pend{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:#d9382c;color:#fff}
 </style>
 <script>
 /* Baize Club web: the app talks to window.claude.use(name). Here that is backed by Firebase. */
@@ -990,14 +1013,15 @@ if (fb) {
   };
   function signInScreen(mode) {
     const create = mode === 'create';
-    const b = show(`<h1>The Baize Club</h1><p>${create ? 'Create your account with the email Paolo added to the club.' : 'Sign in to score, watch and see the league.'}</p>
+    const b = show(`<h1>The Baize Club</h1><p>${create ? 'Create your free account. Join a league with a code, or start your own.' : 'Sign in to score, watch and see your league.'}</p>
       <input id="bce" type="email" autocomplete="email" placeholder="Email" aria-label="Email">
       <input id="bcp" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" placeholder="${create ? 'Choose a password (6+ characters)' : 'Password'}" aria-label="Password">
       <div class="err" id="bcerr" role="alert"></div>
       <button class="pri" id="bcgo">${create ? 'Create account' : 'Sign in'}</button>
       <button class="lk" id="bcsw">${create ? 'Already have an account? Sign in' : 'First time? Create an account'}</button>
       ${create ? '' : '<button class="lk" id="bcfp">Forgotten your password?</button>'}
-      <div class="or">or</div><button id="bcg">Continue with Google</button>`);
+      <div class="or">or</div><button id="bcg">Continue with Google</button>${window.bcLanding ? '<button class="lk" id="bcbk">← Back to the welcome page</button>' : ''}`);
+    const bk = b.querySelector('#bcbk'); if (bk) bk.onclick = () => welcome();
     const E = () => b.querySelector('#bce').value.trim(), P = () => b.querySelector('#bcp').value, err = t => { b.querySelector('#bcerr').textContent = t; };
     b.querySelector('#bcsw').onclick = () => signInScreen(create ? 'in' : 'create');
     b.querySelector('#bcgo').onclick = async () => {
@@ -1010,6 +1034,7 @@ if (fb) {
     b.querySelector('#bcg').onclick = async () => { try { await U.signInWithPopup(auth, new U.GoogleAuthProvider()); } catch (e) { err(msg(e)); } };
     setTimeout(() => { const i = b.querySelector('#bce'); if (i) i.focus(); }, 50);
   }
+  function welcome() { if (!window.bcLanding) { signInScreen('in'); return; } hide(); window.bcLanding({ signin: () => signInScreen('in'), create: () => signInScreen('create') }); }
   function verifyScreen(user) {
     const b = show(`<h1>Check your email</h1><p>We’ve sent a link to <b>${esc(user.email)}</b>. Open it to confirm your email, then come back and tap Continue.</p>
       <div class="err" id="bcerr" role="alert"></div><button class="pri" id="bcok">Continue</button><button id="bcre">Send the link again</button><button class="lk" id="bcout">Use a different email</button>`);
@@ -1018,10 +1043,100 @@ if (fb) {
     b.querySelector('#bcre').onclick = async () => { try { await U.sendEmailVerification(user); err('Sent. Check your inbox and junk folder.'); } catch (e) { err(msg(e)); } };
     b.querySelector('#bcout').onclick = () => U.signOut(auth);
   }
-  function blockedScreen(user) {
-    const b = show(`<h1>Not on the club list</h1><p><b>${esc(user.email)}</b> hasn’t been added to the Baize Club yet. Ask Paolo to add it, then sign in again.</p><button class="pri" id="bcout">Sign out</button>`);
+  // ---------- Leagues and Premium ----------
+  const FOUNDERS = { 'paolowilliams51@gmail.com': 'paolo-gwizdak-williams', 'paolowilliams51@googlemail.com': 'paolo-gwizdak-williams', 'johnpaulcalcott@gmail.com': 'paul-calcott', 'johnpaulcalcott@googlemail.com': 'paul-calcott', 'francis.pw84@gmail.com': 'francis-pellegrino-williams', 'francis.pw84@googlemail.com': 'francis-pellegrino-williams' };
+  const FNAMES = { 'paolo-gwizdak-williams': 'Paolo Gwizdak-Williams', 'paul-calcott': 'Paul Calcott', 'francis-pellegrino-williams': 'Francis Pellegrino-Williams' };
+  const COLS = ['sessions', 'players', 'seasons', 'training', 'fixtures', 'settings', 'adjustments', 'avail'];
+  const slugOf = n => String(n).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 6; i++) c += A[Math.floor(Math.random() * A.length)]; return c; };
+  const newId = () => 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  let L = null, LS = [];
+  const mailOf = u => String(u.email || '').toLowerCase();
+  async function isPremium(email) { if (FOUNDERS[email]) return true; try { const d = await F.getDoc(F.doc(fs, 'premium/' + email)); return d.exists(); } catch (e) { return false; } }
+  async function myLeagues(email) { const s = await F.getDocs(F.query(F.collection(fs, 'leagues'), F.where('memberList', 'array-contains', email))); const out = []; s.forEach(d => out.push({ id: d.id, ...d.data() })); return out; }
+  async function setupFounders(user) {
+    show(`<h1>Setting up your league</h1><p>Moving the Baize Club history into your private founders’ league. This only happens once.</p>`);
+    const ref = F.doc(fs, 'leagues/founders');
+    let exists = false; try { exists = (await F.getDoc(ref)).exists(); } catch (e) { exists = true; }
+    if (exists) return;
+    const code = newCode();
+    await F.setDoc(ref, { name: 'The Baize Club', owner: mailOf(user), founding: true, code, members: { ...FOUNDERS }, memberList: Object.keys(FOUNDERS), names: { ...FNAMES }, created: Date.now() });
+    try { await F.setDoc(F.doc(fs, 'codes/' + code), { lid: 'founders' }); } catch (e) { }
+    for (const c of COLS) {
+      let snap; try { snap = await F.getDocs(F.collection(fs, c)); } catch (e) { continue; }
+      const rows = []; snap.forEach(d => rows.push([d.id, d.data()]));
+      for (const [id, v] of rows) { try { await F.setDoc(F.doc(fs, `leagues/founders/${c}/${id}`), v); } catch (e) { } }
+    }
+  }
+  function leagueScreen(user, note) {
+    const b = show(`<h1>Your league</h1><p>Enter the code your league organiser sent you and they’ll let you in, or start your own league. Both are free to try.</p>
+      <input id="bcc" autocomplete="off" autocapitalize="characters" placeholder="League code, e.g. K7Q2MX" aria-label="League code" style="text-transform:uppercase;letter-spacing:.12em;text-align:center">
+      <div class="err" id="bcerr" role="alert">${esc(note || '')}</div>
+      <button class="pri" id="bcj">Ask to join</button>
+      <div class="or">or</div>
+      <button id="bcn">Start my own league</button>
+      ${LS.length ? '<button class="lk" id="bcbk">Back to my leagues</button>' : ''}
+      <button class="lk" id="bcout">Sign out (${esc(user.email)})</button>`);
+    const err = t => { b.querySelector('#bcerr').textContent = t; };
+    b.querySelector('#bcj').onclick = async () => {
+      const code = b.querySelector('#bcc').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (code.length !== 6) return err('Enter the 6-character code.');
+      try {
+        const c = await F.getDoc(F.doc(fs, 'codes/' + code)); if (!c.exists()) return err('That code doesn’t match a league. Check it with your organiser.');
+        const lid = c.data().lid, em = mailOf(user);
+        if (LS.some(l => l.id === lid)) { try { localStorage.setItem('bcLeague', lid); } catch (e) { } return gate(user); }
+        if (lid === 'founders') return err('That league is private and isn’t taking new players.');
+        await F.updateDoc(F.doc(fs, 'leagues/' + lid), new F.FieldPath('pending', em), { at: Date.now() });
+        try { localStorage.setItem('bcLeague', lid); } catch (e) { }
+        pendingScreen(user);
+      } catch (e) { err('Couldn’t send your request. Check the code and try again.'); }
+    };
+    b.querySelector('#bcn').onclick = () => newLeagueScreen(user);
+    const bk = b.querySelector('#bcbk'); if (bk) bk.onclick = () => pickScreen(user);
     b.querySelector('#bcout').onclick = () => U.signOut(auth);
   }
+  function pendingScreen(user) {
+    const b = show(`<h1>Request sent</h1><p>The organiser of that league needs to let you in. As soon as they approve you, tap Check again and you’re in.</p><div class="err" id="bcerr" role="alert"></div><button class="pri" id="bcck">Check again</button><button id="bcbk">Use a different code</button><button class="lk" id="bcout">Sign out</button>`);
+    b.querySelector('#bcck').onclick = async () => { const ls = await myLeagues(mailOf(user)).catch(() => []); if (ls.length > LS.length) gate(user); else b.querySelector('#bcerr').textContent = 'Not approved yet. Ask the organiser to check their League & account panel.'; };
+    b.querySelector('#bcbk').onclick = () => leagueScreen(user);
+    b.querySelector('#bcout').onclick = () => U.signOut(auth);
+  }
+  function newLeagueScreen(user) {
+    const b = show(`<h1>Start a league</h1><p>Name your league and add yourself as the first player. Only people you invite with its code can ever see it.</p>
+      <input id="bcl" placeholder="League name, e.g. Thursday Club" aria-label="League name"><input id="bcy" placeholder="Your name as a player" aria-label="Your player name">
+      <div class="err" id="bcerr" role="alert"></div><button class="pri" id="bcmk">Create league</button><button class="lk" id="bcbk">Back</button>`);
+    const err = t => { b.querySelector('#bcerr').textContent = t; };
+    b.querySelector('#bcbk').onclick = () => leagueScreen(user);
+    b.querySelector('#bcmk').onclick = async () => {
+      const name = b.querySelector('#bcl').value.trim(), pl = b.querySelector('#bcy').value.trim();
+      if (!name || !pl) return err('Enter a league name and your name.');
+      const em = mailOf(user), id = newId(), code = newCode(), sl = slugOf(pl);
+      try {
+        await F.setDoc(F.doc(fs, 'leagues/' + id), { name: name.slice(0, 60), owner: em, founding: false, code, members: { [em]: sl }, memberList: [em], names: { [sl]: pl.slice(0, 60) }, created: Date.now() });
+        await F.setDoc(F.doc(fs, 'codes/' + code), { lid: id });
+        try { localStorage.setItem('bcLeague', id); } catch (e) { }
+        gate(user);
+      } catch (e) { err('Couldn’t create the league. Try again.'); }
+    };
+  }
+  function pickScreen(user) {
+    const b = show(`<h1>Your leagues</h1>${LS.map(l => `<button data-l="${esc(l.id)}">${esc(l.name)}${l.founding ? ' · founders' : ''}</button>`).join('')}<button class="lk" id="bcjn">Join or start another league</button>`);
+    b.querySelectorAll('[data-l]').forEach(x => x.onclick = () => { try { localStorage.setItem('bcLeague', x.dataset.l); } catch (e) { } if (dbStarted) location.reload(); else gate(user); });
+    b.querySelector('#bcjn').onclick = () => leagueScreen(user);
+  }
+  async function whoScreen(user, lg) {
+    let players = [];
+    try { const s = await F.getDocs(F.collection(fs, `leagues/${lg.id}/players`)); s.forEach(d => { let v = null; try { v = JSON.parse(d.data().json); } catch (e) { } if (v && v.name) players.push(v.name); }); } catch (e) { }
+    Object.values(lg.names || {}).forEach(n => { if (!players.some(p => slugOf(p) === slugOf(n))) players.push(n); });
+    const taken = Object.values(lg.members || {}).filter(Boolean), free = players.filter(n => !taken.includes(slugOf(n)));
+    const b = show(`<h1>Which player are you?</h1><p>You’ve joined <b>${esc(lg.name)}</b>. Link your account to your player so your answers and trophies are yours.</p>
+      ${free.map(n => `<button data-p="${esc(n)}">${esc(n)}</button>`).join('')}
+      <input id="bcy" placeholder="${free.length ? 'Or type your name if you’re new' : 'Your name as a player'}" aria-label="Your player name"><div class="err" id="bcerr" role="alert"></div><button class="pri" id="bcme">That’s me</button>`);
+    const link = async n => { n = String(n || '').trim(); const sl = slugOf(n); if (!sl) return; try { await F.updateDoc(F.doc(fs, 'leagues/' + lg.id), new F.FieldPath('members', mailOf(user)), sl, new F.FieldPath('names', sl), n.slice(0, 60)); gate(user); } catch (e) { b.querySelector('#bcerr').textContent = 'Couldn’t link your player. Try again.'; } };
+    b.querySelectorAll('[data-p]').forEach(x => x.onclick = () => link(x.dataset.p));
+    b.querySelector('#bcme').onclick = () => link(b.querySelector('#bcy').value);
+  }
+  const base = () => `leagues/${L.id}/`;
   const dbApi = {
     collection: name => {
       const q = { o: null, l: 0 };
@@ -1029,7 +1144,7 @@ if (fb) {
         orderBy(f, dir) { q.o = dir === 'desc' ? 'desc' : 'asc'; return api; },
         limit(n) { q.l = n; return api; },
         onSnapshot(cb, onErr) {
-          const ref = F.collection(fs, name), parts = [];
+          const ref = F.collection(fs, base() + name), parts = [];
           if (q.o) parts.push(F.orderBy('_o', q.o)); if (q.l) parts.push(F.limit(q.l));
           return F.onSnapshot(parts.length ? F.query(ref, ...parts) : ref, s => {
             const docs = [];
@@ -1041,7 +1156,7 @@ if (fb) {
       return api;
     },
     doc: path => {
-      const i = path.indexOf('/'), c = path.slice(0, i), id = path.slice(i + 1), ref = F.doc(fs, c, id);
+      const ref = F.doc(fs, base() + path);
       return {
         set: v => F.setDoc(ref, { json: JSON.stringify(v), _o: String((v && (v.started || v.date || v.start)) || ''), _at: Date.now() }),
         delete: () => F.deleteDoc(ref)
@@ -1054,18 +1169,35 @@ if (fb) {
     setTimeout(() => URL.revokeObjectURL(a.href), 60000); return { status: 'saved' };
   } };
   let dbResolve; const dbReady = new Promise(r => { dbResolve = r; });
+  let dbStarted = false;
   async function gate(user) {
-    try { await F.getDocs(F.query(F.collection(fs, 'settings'), F.limit(1))); }
-    catch (e) { if (e && e.code === 'permission-denied') return blockedScreen(user); }
+    const em = mailOf(user);
+    try {
+      LS = await myLeagues(em);
+      if (FOUNDERS[em] && !LS.some(l => l.id === 'founders')) { await setupFounders(user); LS = await myLeagues(em); }
+    } catch (e) { const b = show(`<h1>Can’t reach the club</h1><p>Check your connection and try again.</p><button class="pri" id="bcrt">Try again</button>`); b.querySelector('#bcrt').onclick = () => gate(user); return; }
+    if (!LS.length) return leagueScreen(user);
+    let pick = null; try { pick = localStorage.getItem('bcLeague'); } catch (e) { }
+    L = LS.find(l => l.id === pick) || LS.find(l => l.id === 'founders') || LS[0];
+    if (!L.members[em]) return whoScreen(user, L);
+    const [mine, full] = await Promise.all([isPremium(em), isPremium(String(L.owner || '').toLowerCase())]);
     hide();
-    window.bcAccount = { email: user.email, signOut: () => U.signOut(auth) };
-    dbResolve(dbApi);
+    window.bcAccount = { email: user.email, premium: mine, founder: !!FOUNDERS[em], leagueFull: full || !!L.founding,
+      signOut: () => { try { localStorage.removeItem('bcLeague'); } catch (e) { } U.signOut(auth); },
+      player: L.members[em], memberSlugs: Object.values(L.members).filter(Boolean), names: L.names || {},
+      league: { id: L.id, name: L.name, code: L.code, founding: !!L.founding, owner: L.owner === em }, leagues: LS.map(l => ({ id: l.id, name: l.name, founding: !!l.founding })),
+      switchLeague: id => { try { localStorage.setItem('bcLeague', id); } catch (e) { } location.reload(); },
+      joinLeague: () => leagueScreen(user), payUrl: window.BC_PAY_URL || '',
+      pending: L.owner === em ? Object.keys(L.pending || {}) : [],
+      approve: async who => { await F.updateDoc(F.doc(fs, 'leagues/' + L.id), new F.FieldPath('members', who), '', 'memberList', F.arrayUnion(who), new F.FieldPath('pending', who), F.deleteField()); },
+      decline: async who => { await F.updateDoc(F.doc(fs, 'leagues/' + L.id), new F.FieldPath('pending', who), F.deleteField()); } };
+    if (!dbStarted) { dbStarted = true; dbResolve(dbApi); } else location.reload();
   }
   window.__bcReady(async name => name === 'db' ? dbReady : name === 'downloads' ? downloads : null);
   try { await U.setPersistence(auth, U.browserLocalPersistence); } catch (e) { }
   let first = true;
   U.onAuthStateChanged(auth, user => {
-    if (!user) { if (!first) { location.reload(); return; } signInScreen('in'); }
+    if (!user) { if (!first) { location.reload(); return; } welcome(); }
     else if (!user.emailVerified) verifyScreen(user);
     else gate(user);
     first = false;
@@ -1074,9 +1206,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261201165214">
+<meta name="bc-build" content="20261202201305">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261201165214',busy=0;
+<script>(function(){var B='20261202201305',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -1446,7 +1578,14 @@ function allSessions() {
   for (const r of remote || []) { const v = norm(r); if (v && !(m.has(v.id) && pendingWrite(v.id))) m.set(v.id, v); }
   for (const id of [...m.keys()]) if (pendingDelete(id)) m.delete(id);
   if (S) { const v = norm(S); v.live = !S.finished; m.set(v.id, v); }
-  return [...m.values()].sort((a, b) => String(b.started).localeCompare(String(a.started)));
+  let out = [...m.values()].sort((a, b) => String(b.started).localeCompare(String(a.started)));
+  if (!leagueFull()) { let k = 0; out = out.filter(x => x.live || k++ < FREE_KEEP); }
+  return out;
+}
+function pruneFree() {
+  if (leagueFull() || !Array.isArray(remote)) return;
+  const done = remote.map(norm).filter(v => v && !(S && v.id === S.id)).sort((a, b) => String(b.started).localeCompare(String(a.started)));
+  for (const v of done.slice(FREE_KEEP)) if (!pendingDelete(v.id)) { dropHist(v.id); enqueue('sessions/' + v.id, null); }
 }
 const dateOf = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
 const setup = { hcap: false, start: [0, 0, 0], mode: 3, players: ['Paolo Gwizdak-Williams', 'Francis Pellegrino-Williams', 'Paul Calcott'], reds: 15, type: 'league', game: 'standard', fmt: 'timed', mins: 15, bestOf: 3, shot: 0, crunch: false };
@@ -1538,7 +1677,7 @@ async function cloudSave(S) {
       for (const d of snap.docs) { const v = d.data(); if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.date || '') && v.slug) (m[v.date] = m[v.date] || {})[v.slug] = ['in', 'maybe', 'out'].includes(v.v) ? v.v : ''; }
       for (const k of Object.keys(queue)) if (k.startsWith('avail/') && !queue[k].del && queue[k].data) { const v = queue[k].data; (m[v.date] = m[v.date] || {})[v.slug] = v.v; }
       availDocs = m; try { localStorage.setItem('baize_avail_v1', JSON.stringify(m)); } catch (e) { }
-      if (!availLoaded) { availLoaded = true; migrateMyAnswers(); }
+      if (!availLoaded) { availLoaded = true; migrateMyAnswers(); try { ensureMyProfile(); } catch (e) { } }
       if (['home', 'calendar'].includes(view)) render();
     }, () => { });
     db.collection('fixtures').onSnapshot(snap => {
@@ -1932,7 +2071,7 @@ function pageHero(kicker, title, stats, sub, extra) {
 }
 const TABOF = { trophies: 'players', calendar: 'matches', rivalry: 'players', practice: 'practice', drill: 'practice', drillinfo: 'practice', home: 'home', matches: 'matches', detail: 'matches', league: 'league', seasons: 'league', players: 'players', player: 'players', live: 'home' };
 function render() {
-  if (!window._tw) window._tw = setTimeout(() => { window._tw = null; try { trophyWatch(); } catch (e) { } }, 900);
+  if (!window._tw) window._tw = setTimeout(() => { window._tw = null; try { pruneFree(); } catch (e) { } try { trophyWatch(); } catch (e) { } }, 900);
   if (view !== lastView) { lastView = view; window.scrollTo(0, 0); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); setTimeout(() => app.classList.remove('enter'), 300); }
   const nav = document.getElementById('tabs'), tab = TABOF[view];
   nav.hidden = !tab || view === 'match' || (view === 'drill' && drillRun && !drillRun.done && !drillRun.setup);
@@ -1948,6 +2087,7 @@ function render() {
   if (view === 'league') return renderLeague();
   if (view === 'rivalry') return renderRivalry();
   if (view === 'calendar') return renderCalendar();
+  if (!isPrem() && ['practice', 'drill', 'drillinfo', 'trophies'].includes(view)) return renderLocked(view);
   if (view === 'practice') return renderPractice();
   if (view === 'drillinfo') return renderDrillInfo();
   if (view === 'trophies') return renderTrophies();
@@ -2216,7 +2356,7 @@ function renderHome() {
   const list = allSessions(), past = list.filter(x => !(S && x.id === S.id && !S.finished)).filter(x => !x.live);
   const sc = seasonScope();
   app.innerHTML = `<div class="home hx">
-    <p class="greet">${(() => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; })()} · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+    <p class="greet">${(() => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; })()} · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}${signedIn() && window.bcAccount.league ? ` · <button class="lgchip" id="lgchip">${esc(window.bcAccount.league.name)}${window.bcAccount.league.founding ? ' · founders' : ''}${(window.bcAccount.pending || []).length ? ` <em class="pend">${window.bcAccount.pending.length} asking to join</em>` : ''} ${ic('next')}</button>` : ''}${!leagueFull() ? ' <span class="freechip">Free · last 3 matches kept</span>' : ''}</p>
     ${seasonBanner()}
     ${liveOthers().map(x => { const c = liveState(x); return `<div class="resume" style="background:#12301f;border-color:var(--gold)"><p><b><span class="live">LIVE</span> ${is900(x) ? 'Snooker 900 · ' : ''}Frame ${x.frames.length + 1}</b><br><small>${x.players.map((p, i) => `${esc(short(p))} ${c ? c.scores[i] : 0}`).join(' · ')}</small></p><button class="primary lvw" data-id="${esc(x.id)}">Watch live</button></div>`; }).join('')}
     <div class="hx-modes">
@@ -2232,6 +2372,7 @@ function renderHome() {
           ${past.length > 5 ? `<button class="hx-ghost hx-all" id="all">All ${past.length} matches ${ic('next')}</button>` : ''}</section></div></div>
   </div>`;
   document.getElementById('n900').onclick = () => { setup.game = '900'; startNew(); };
+  const lgc = document.getElementById('lgchip'); if (lgc) lgc.onclick = openAccount;
   const al = document.getElementById('all'); if (al) al.onclick = () => { view = 'matches'; render(); };
   document.getElementById('nm').onclick = () => { setup.game = 'standard'; startNew(); };
   function startNew() { if (S && !S.finished) { confirmBox('Start a new match?', 'You have a session in progress. Starting a new one will end it, keeping its finished frames.', 'End it and start new', () => { S.events = []; S.frames = S.frames.filter(frameHasData); if (!S.frames.length) { clearTimeout(saveTimer); dropHist(S.id); enqueue('sessions/' + S.id, null); } else { S.finished = true; addHist(S); persist(); } setup.players = S.players.slice(); S = null; try { localStorage.removeItem(KEY); } catch (e) { } view = 'setup'; render(); }); return; } if (S && S.finished) { S = null; try { localStorage.removeItem(KEY); } catch (e) { } } view = 'setup'; render(); }
@@ -2279,14 +2420,13 @@ function renderMatches() {
 
 let playerName = null, backToP = 'players', pmode = 'league';
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
-const MEMBERS = {
-  'paolowilliams51@gmail.com': 'Paolo Gwizdak-Williams', 'paolowilliams51@googlemail.com': 'Paolo Gwizdak-Williams',
-  'johnpaulcalcott@gmail.com': 'Paul Calcott', 'johnpaulcalcott@googlemail.com': 'Paul Calcott',
-  'francis.pw84@gmail.com': 'Francis Pellegrino-Williams', 'francis.pw84@googlemail.com': 'Francis Pellegrino-Williams'
-};
 const signedIn = () => !!(window.bcAccount && window.bcAccount.email);
-const me = () => signedIn() ? MEMBERS[String(window.bcAccount.email).toLowerCase()] || null : null;
-const isMember = n => Object.values(MEMBERS).some(m => same(m, n));
+const me = () => { if (!signedIn() || !window.bcAccount.player) return null; const sl = window.bcAccount.player; return allPlayerNames().find(n => slug(n) === sl) || (window.bcAccount.names || {})[sl] || null; };
+const isMember = n => !!(signedIn() && (window.bcAccount.memberSlugs || []).includes(slug(n)));
+const isPrem = () => !signedIn() || !!window.bcAccount.premium;
+const leagueFull = () => !signedIn() || !!window.bcAccount.leagueFull;
+const isFounderPlayer = n => !!(signedIn() && window.bcAccount.league && window.bcAccount.league.founding && isMember(n));
+const FREE_KEEP = 3;
 const canEditPlayer = n => !signedIn() || !n || (me() && same(me(), n)) || !isMember(n);
 const canAnswer = n => !signedIn() || (me() && same(me(), n));
 function allPlayerNames() {
@@ -2375,7 +2515,7 @@ function renderPlayer() {
   const lrow = lrAll.find(r => same(r.name, name)), rank = lrAll.findIndex(r => same(r.name, name));
   app.innerHTML = `<div class="home">
     <button id="bk" style="justify-self:start">${ic('back')} ${backToP === 'home' ? 'Home' : backToP === 'league' ? 'League' : 'Players'}</button>
-    <div class="pbanner" style="--c:${colourOf(name) || '#e5bd5c'}"><div class="phead">${avatar(name, true)}<div style="flex:1 1 200px"><h2>${esc(name)}</h2><p class="note" style="margin:4px 0 0">${prof(name).nickname ? '“' + esc(prof(name).nickname) + '” · ' : ''}${lrow ? `${ord(rank)} in the league · ${fmt(lrow.points)} pts all time` : 'Not in the league table yet'}</p></div>
+    <div class="pbanner" style="--c:${colourOf(name) || '#e5bd5c'}"><div class="phead">${avatar(name, true)}<div style="flex:1 1 200px"><h2>${esc(name)}</h2>${isFounderPlayer(name) ? `<span class="fbadge">${ic('star')} Founding member</span>` : ''}<p class="note" style="margin:4px 0 0">${prof(name).nickname ? '“' + esc(prof(name).nickname) + '” · ' : ''}${lrow ? `${ord(rank)} in the league · ${fmt(lrow.points)} pts all time` : 'Not in the league table yet'}</p></div>
       ${canEditPlayer(name) ? `<button id="edit">${signedIn() && me() && same(me(), name) ? 'Edit my profile' : 'Edit profile'}</button>` : ''}</div></div>
     <div class="seg" id="pm" style="max-width:380px"><button data-v="league" class="${pmode === 'league' ? 'sel' : ''}">League only</button><button data-v="all" class="${pmode === 'all' ? 'sel' : ''}">All games</button></div>
 
@@ -3229,6 +3369,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-tc]'
 const SEENKEY = 'baize_trophy_seen_v2';
 let popQ = [], popBusy = false;
 function trophyWatch() {
+  if (!isPrem()) return;
   let seen; try { seen = JSON.parse(localStorage.getItem(SEENKEY) || 'null'); } catch (e) { seen = null; }
   const all = achievementsAll(), now = [];
   for (const p of Object.values(all)) { for (const [id, d] of Object.entries(p.got)) now.push([p.name + '|' + id, { p, b: BADGES.find(b => b.id === id) }]); for (const k of p.chDone || []) { const [ws, cid] = k.split(':'); const c = weekChallenges(ws).find(c => c.id === cid); now.push([p.name + '|ch:' + k, { p, c }]); } }
@@ -3367,9 +3508,12 @@ function openBackup() {
   const n = allSessions().length, t = trainList().length;
   dlg.innerHTML = `<h2>Back up your data</h2><p>${n} matches and ${t} practice sessions. Copy either version and paste it into Notes, an email or a spreadsheet to keep your own copy.</p>
     <div style="display:grid;gap:10px">${DL ? '<button class="primary" id="sjson">Save full backup file (JSON)</button><button id="scsv">Save frames file (CSV, for Excel or Sheets)</button>' : ''}<button ${DL ? '' : 'class="primary"'} id="bcsv">Copy frames as CSV</button><button id="bimp">Import a backup file…</button><input type="file" id="bfile" accept=".json,application/json" hidden><button id="bjson">Copy everything as JSON</button></div>
-    ${window.bcAccount && window.bcAccount.email ? `<p class="note">Signed in as <b>${esc(window.bcAccount.email)}</b> · <button class="linkb" id="bout">Sign out</button></p>` : ''}
+    ${window.bcAccount && window.bcAccount.email ? `<p class="note">Signed in as <b>${esc(window.bcAccount.email)}</b> · <button class="linkb" id="bacc">League & account</button> · <button class="linkb" id="bout">Sign out</button></p>` : ''}
+    <p class="note">Preview what new people see: <button class="linkb" id="pvland">Welcome page</button> · <button class="linkb" id="pvtour">Premium tour</button></p>
     <div class="end"><button id="x">Close</button></div>`;
   document.getElementById('x').onclick = close;
+  document.getElementById('pvland').onclick = () => { close(); bcLanding({ preview: true }); };
+  document.getElementById('pvtour').onclick = () => { close(); premiumTour(0, true); };
   document.getElementById('bcsv').onclick = () => { close(); copyText(exportCSV(), 'Frames as CSV'); };
   const fullJSON = () => JSON.stringify(rawBackup(), null, 1), stamp = localToday();
   const sj = document.getElementById('sjson'); if (sj) sj.onclick = () => saveFile(`baize-club-backup-${stamp}.json`, fullJSON());
@@ -3379,7 +3523,158 @@ function openBackup() {
   if (im) im.onclick = () => fi.click();
   if (fi) fi.onchange = () => { const f = fi.files && fi.files[0]; if (f) f.text().then(importBackup).catch(() => toast('Couldn’t read that file')); };
   const so = document.getElementById('bout'); if (so) so.onclick = () => { close(); window.bcAccount.signOut(); };
+  const ba = document.getElementById('bacc'); if (ba) ba.onclick = openAccount;
   shade.classList.add('show');
+}
+// ---------- League, account and Premium ----------
+const PREM_FEATURES = ['Every match kept, forever', 'Snooker 900 with clocks', 'Trophies, weekly challenges and the season pass', '39 practice drills and the ghost match', 'Recap pictures for the group chat', 'Head starts and the head start challenge'];
+// ---------- Premium tour and welcome page ----------
+const TOUR = [
+  { k: 'cabinet', kick: 'Trophy cabinet', t: '78 trophies to earn', d: 'Bronze, Silver, Gold and Platinum. Breaks of 20, 50 and 75, pot percentages, clean sweeps and more, with pop-ups the moment you earn one.' },
+  { k: 'drill', kick: 'Practice drills', t: '39 drills, proper diagrams', d: 'Six groups from potting to safety. Each has Bronze, Silver and Gold targets and a family best to chase.' },
+  { k: 's900', kick: 'Snooker 900', t: 'The fast game, under the lights', d: 'Timed frames, a shot clock, crunch time and a Blue Ball Shootout when it’s level.' },
+  { k: 'pass', kick: 'Season pass and challenges', t: 'Something to play for every week', d: 'New challenges every week and 30 tiers of rewards: photo rings, titles and flaming walk-on cards.' },
+  { k: 'home', kick: 'Every match, forever', t: 'Your whole history, kept', d: 'Free leagues keep the last 3 matches. Premium keeps every frame, plus recap pictures for the group chat and head starts.' }];
+const tourStart = what => /trophy/i.test(what || '') ? 0 : /practice|drill/i.test(what || '') ? 1 : /900/.test(what || '') ? 2 : /recap|head/i.test(what || '') ? 4 : 0;
+function buyPremium(noteEl) {
+  const a = window.bcAccount || {};
+  if (a.payUrl) location.href = a.payUrl + '?client_reference_id=' + encodeURIComponent(a.email || '') + '&prefilled_email=' + encodeURIComponent(a.email || '');
+  else if (noteEl) noteEl.textContent = 'Card payments are opening very soon. You’ll see the button work as soon as they do.';
+}
+function premiumTour(start, preview) {
+  let i = start || 0; const n = TOUR.length;
+  const old = document.getElementById('ptour'); if (old) old.remove();
+  const w = document.createElement('div'); w.id = 'ptour'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Premium preview');
+  document.body.appendChild(w);
+  const shut = () => { w.remove(); document.removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
+  document.addEventListener('keydown', key);
+  const go = k => { i = Math.max(0, Math.min(n - 1, k)); draw(); };
+  function draw() {
+    const s = TOUR[i], last = i === n - 1;
+    w.innerHTML = `<div class="pt-in"><div class="pt-top"><span class="pk">Premium</span><span class="pt-step">${i + 1} of ${n}</span><button class="pt-x" aria-label="Close preview">×</button></div>
+      <div class="pt-slide"><div class="pt-phone"><img src="tour/${s.k}.jpg" alt="${esc(s.kick)} preview"><span class="pt-tag">Preview</span></div>
+      <div class="pt-txt"><small>${esc(s.kick)}</small><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div></div>
+      <div class="pt-dots">${TOUR.map((_, k) => `<button aria-label="Slide ${k + 1}" data-k="${k}" class="${k === i ? 'on' : ''}"></button>`).join('')}</div>
+      <div class="pt-nav"><button class="pt-back" ${i ? '' : 'disabled'}>Back</button><button class="primary pt-next">${last ? 'Unlock Premium · £2.99' : 'Next'}</button></div>
+      <p class="pt-note" id="ptnote">${preview ? 'Preview only: this is what free players see.' : 'One payment, yours for good. Not a subscription.'}</p>
+      ${last ? '' : '<button class="linkb pt-skip">Unlock now · £2.99</button>'}</div>`;
+    w.querySelector('.pt-x').onclick = shut;
+    w.querySelector('.pt-back').onclick = () => go(i - 1);
+    w.querySelector('.pt-next').onclick = () => last ? (preview ? toast('Preview only') : buyPremium(w.querySelector('#ptnote'))) : go(i + 1);
+    const sk = w.querySelector('.pt-skip'); if (sk) sk.onclick = () => preview ? toast('Preview only') : buyPremium(w.querySelector('#ptnote'));
+    w.querySelectorAll('.pt-dots button').forEach(b => b.onclick = () => go(+b.dataset.k));
+  }
+  let x0 = null;
+  w.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  w.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); });
+  draw();
+}
+const LAND_CSS = `#bcland{position:fixed;inset:0;z-index:190;overflow:auto;-webkit-overflow-scrolling:touch;background:#0b2117;color:#f3efe4;font:16px/1.5 "Inter Tight",-apple-system,system-ui,sans-serif}
+#bcland *{box-sizing:border-box}#bcland td,#bcland th{white-space:normal;text-transform:none;letter-spacing:0}#bcland .w{max-width:1160px;margin:0 auto;padding:0 20px}
+#bcland .hd{background:radial-gradient(70% 90% at 70% 0%,#2a8a5c 0%,#155a3c 40%,#0b2117 80%);padding:calc(14px + env(safe-area-inset-top)) 0 56px}
+#bcland nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#bcland nav img{width:42px;height:42px;border-radius:10px}
+#bcland .brand{font:800 21px Fraunces,Georgia,serif;color:#f0d48a}#bcland nav .r{margin-left:auto;display:flex;gap:8px}
+#bcland .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:14px;font:700 16px inherit;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:transparent;color:#f3efe4}
+#bcland .b.g{background:linear-gradient(180deg,#f3d27a,#c9982f);color:#231703;border-color:#f0cd74}#bcland nav .b{min-height:44px;padding:0 14px;font-size:15px}
+#bcland .herox{display:flex;flex-wrap:wrap;align-items:center;gap:36px;margin-top:40px}#bcland .herox>div{flex:1 1 380px;min-width:0}
+#bcland h1{margin:0;font:800 clamp(40px,6vw,70px)/1.03 Fraunces,Georgia,serif;color:#fff}#bcland h1 span{color:#e5bd5c}
+#bcland h2{margin:0 0 12px;font:700 clamp(30px,4vw,40px)/1.1 Fraunces,Georgia,serif;color:#fff}#bcland h3{margin:10px 0 4px;font-size:19px}
+#bcland p{color:#d6e2db;margin:0}#bcland .lead{font-size:19px;margin-top:16px;max-width:30em}#bcland .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#bcland .small{font-size:14px;color:#b8c6bd;margin-top:12px}#bcland .phones{display:flex;justify-content:center;align-items:flex-start}
+#bcland .ph{flex:0 0 auto;width:min(190px,28vw);border-radius:28px;padding:6px;background:#111;box-shadow:0 24px 46px #0008}#bcland .ph img{display:block;width:100%;height:auto;max-width:none;box-shadow:none;aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:22px}
+#bcland .ph.l{transform:rotate(-6deg);margin:36px -28px 0 0}#bcland .ph.r{transform:rotate(6deg);margin:36px 0 0 -28px}#bcland .ph.m{width:min(220px,32vw);position:relative;z-index:2}
+#bcland .sec{padding:48px 0;border-top:1px solid rgba(255,255,255,.1)}#bcland .sec.first{border:0}
+#bcland .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+#bcland .card{border-radius:18px;padding:20px;background:#14523a;border:1px solid #2a6b4d}#bcland .num{width:34px;height:34px;border-radius:50%;background:#e5bd5c;color:#231703;display:grid;place-items:center;font-weight:800}
+#bcland .feat{display:flex;flex-wrap:wrap;align-items:center;gap:36px}#bcland .feat>div{flex:1 1 340px;min-width:0}#bcland .feat.f>div:first-child{order:2}
+#bcland .kick{color:#e5bd5c;font-weight:700;font-size:15px}#bcland .feat .ph{margin:0 auto;width:min(240px,62vw)}
+#bcland .tbl{overflow-x:auto;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25)}#bcland table{width:100%;min-width:520px;border-collapse:collapse}
+#bcland td,#bcland th{padding:13px 14px;border-top:1px solid rgba(255,255,255,.1);text-align:center}#bcland td:first-child{text-align:left}#bcland th{border:0;font-size:17px}#bcland th.p{background:#e5bd5c;color:#231703}
+#bcland .y{color:#7be38a;font-weight:800}#bcland .n{color:#8aa096}#bcland .faq{border-radius:18px;padding:18px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1)}#bcland .faq h3{margin:0 0 6px;font-size:17px}
+#bcland .cta{margin:8px 0 48px;border-radius:26px;padding:40px 24px;text-align:center;background:radial-gradient(80% 120% at 50% 0%,#1d6a48,#0f2c1f 75%);border:1px solid #e5bd5c55}#bcland .cta .row{justify-content:center}
+#bcland .ft{padding:0 0 calc(30px + env(safe-area-inset-bottom));color:#8aa096;font-size:14px}@media(max-width:560px){#bcland table{min-width:0;font-size:14px}#bcland td,#bcland th{padding:10px 7px}#bcland th{font-size:15px}}
+#bcland .pv{position:sticky;top:0;z-index:3;background:#d9382c;color:#fff;text-align:center;font-weight:700;padding:8px;font-size:14px}`;
+function bcLanding(o) {
+  o = o || {};
+  if (!document.getElementById('bclandcss')) { const st = document.createElement('style'); st.id = 'bclandcss'; st.textContent = LAND_CSS; document.head.appendChild(st); }
+  let w = document.getElementById('bcland'); if (w) w.remove();
+  w = document.createElement('div'); w.id = 'bcland'; document.body.appendChild(w);
+  const ph = (k, c, alt) => `<div class="ph ${c}"><img src="tour/${k}.jpg" alt="${alt}"></div>`;
+  const rows = [['Score 3-way and 1v1 frames, with every rule handled', 1, 1], ['League table, nights and match calendar', 1, 1], ['Match history', 'Last 3 matches', 'Every match, forever'], ['Snooker 900 with frame and shot clocks', 0, 1], ['78 trophies, weekly challenges, season pass', 0, 1], ['39 practice drills and the ghost match', 0, 1], ['Recap pictures for the group chat', 0, 1], ['Head starts and the head start challenge', 0, 1]];
+  const cell = v => v === 1 ? '<td class="y" aria-label="Included">✓</td>' : v === 0 ? '<td class="n" aria-label="Not included">—</td>' : `<td>${v}</td>`;
+  const feat = (k, kick, t, d, f) => `<div class="sec feat ${f ? 'f' : ''}"><div><div class="kick">${kick}</div><h2>${t}</h2><p style="font-size:18px">${d}</p></div><div>${ph(k, '', kick)}</div></div>`;
+  const faq = [['Do my friends have to pay?', 'No. Anyone can sign up and join a league free. A league keeps every match when the person who set it up has Premium; each player unlocks their own trophies and practice with their own £2.99.'], ['Is it a subscription?', 'No. Premium is one payment of £2.99 and it’s yours for good.'], ['Who can see my league?', 'Only the people you let in. Someone with your code can only ask to join, and you choose who gets in.'], ['Do I need to download anything?', 'No. Open baizeclub.pro in your phone’s browser and add it to your Home Screen. It works on iPhone, Android, iPad and computers.']];
+  w.innerHTML = `${o.preview ? '<div class="pv">Preview: this is what people see at baizeclub.pro before they sign in. <button class="linkb" data-a="close" style="color:#fff;text-decoration:underline">Close</button></div>' : ''}
+  <div class="hd"><div class="w"><nav><img src="icon-180.png" alt=""><span class="brand">The Baize Club</span><span class="r"><button class="b" data-a="in">Sign in</button><button class="b g" data-a="create">Create free account</button></span></nav>
+   <div class="herox"><div><h1>Your snooker league, <span>scored.</span></h1><p class="lead">Tap each ball as it goes down. The Baize Club keeps the score, the rules, the league table and every result for you and your mates.</p>
+    <div class="row"><button class="b g" data-a="create">Create free account</button><button class="b" data-a="compare">Free vs Premium</button></div><p class="small">Free to try. No download, works in your phone’s browser.</p></div>
+    <div class="phones">${ph('walkon', 'l', 'Walk-on line-up')}${ph('scorer', 'm', 'The scorer during a frame')}${ph('league', 'r', 'League table')}</div></div></div></div>
+  <div class="w">
+   <div class="sec first"><h2>Up and running in a minute</h2><div class="grid">${[['Create a free account', 'With Google or your email.'], ['Start or join a league', 'Start your own, or ask to join with a mate’s code.'], ['Rack them up', 'Tap the balls. The app does the maths.']].map((c, k) => `<div class="card"><div class="num">${k + 1}</div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div></div>
+   ${feat('scorer', 'Scoring', 'Every rule, handled', 'Fouls from 4 to 7, free balls, re-spotted blacks and the 3-way drop-out. Undo anything, see snookers needed, and follow the frame live on any phone.')}
+   ${feat('home', 'League and history', 'Relive every night', 'Live league table, seasons with champions, match reports, records and head-to-heads. Every result kept, and talking points ready for the group chat.', 1)}
+   ${feat('cabinet', 'Premium', 'Trophies, practice and Snooker 900', '78 trophies from Bronze to Platinum, weekly challenges, a season pass, 39 practice drills with table diagrams, and the fast timed game with a shot clock.')}
+   <div id="bclcmp" class="sec"><h2>Free vs Premium</h2><p style="font-size:18px;margin-bottom:18px">Try everything that matters for free. Unlock the lot for one payment.</p>
+    <div class="tbl"><table><thead><tr><th></th><th>Free</th><th class="p">Premium · £2.99 once</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td>${cell(r[1])}${cell(r[2])}</tr>`).join('')}</tbody></table></div></div>
+   <div><h2>Questions</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">${faq.map(q => `<div class="faq"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('')}</div></div>
+   <div class="cta"><h2>Ready to break off?</h2><p style="font-size:18px">Create your free account and start a league in under a minute.</p><div class="row"><button class="b g" data-a="create">Create free account</button><button class="b" data-a="in">I already have an account</button></div></div>
+  </div><div class="w ft">The Baize Club · baizeclub.pro</div>`;
+  w.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+    if (a === 'compare') { document.getElementById('bclcmp').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (o.preview) { if (a === 'close') w.remove(); else toast(a === 'in' ? 'Opens the sign-in screen' : 'Opens “Create your free account”'); return; }
+    w.remove(); (a === 'in' ? o.signin : o.create)?.();
+  });
+  w.scrollTop = 0;
+}
+window.bcLanding = bcLanding;
+function premiumSheet(what) { premiumTour(tourStart(what)); }
+function premiumCard() {
+  return `<section><h2 class="hx-sec"><i style="background:#e5bd5c"></i>Premium</h2><div class="my-card prem-card"><b class="my-n">Get the full Baize Club</b><small style="color:#a9b4d6">Free keeps your league’s last ${FREE_KEEP} matches. Premium keeps everything and unlocks:</small>
+    <ul class="plist">${PREM_FEATURES.slice(1).map(f => `<li>${ic('check')} ${esc(f)}</li>`).join('')}</ul><button class="tcab-b" data-prem="Premium">${ic('star')} Unlock for £2.99</button></div></section>`;
+}
+function renderLocked(v) {
+  const what = v === 'trophies' ? 'The trophy cabinet' : 'Practice', sl = TOUR[v === 'trophies' ? 0 : 1];
+  document.getElementById('hdr').textContent = v === 'trophies' ? 'Trophies' : 'Practice';
+  app.innerHTML = `<div class="home"><div class="my-card prem-card lk-card"><div class="pt-phone"><img src="tour/${sl.k}.jpg" alt="${esc(sl.kick)} preview"><span class="pt-tag">Preview</span></div>
+    <div><span class="pk">Premium</span><h2 class="dh" style="font-size:28px;margin:8px 0">${what} is part of Premium</h2><p class="note">${esc(sl.d)}</p>
+    <div style="display:grid;gap:10px;margin-top:14px"><button class="primary" data-prem="${esc(what)}" style="min-height:52px">See what Premium unlocks</button></div><p class="note">One payment of £2.99, yours for good.</p></div></div></div>`;
+}
+document.addEventListener('click', e => {
+  if (isPrem()) { const t = e.target.closest('[data-prem]'); return; }
+  const t = e.target.closest('[data-prem],#n900,#rpic,#lnp,#hrnew,#hredit2,#hc button[data-v="1"],#hc button[data-v="2"],#game button[data-v="900"],#hruse');
+  if (!t) return;
+  e.stopPropagation(); e.preventDefault();
+  premiumSheet(t.dataset.prem && t.dataset.prem !== 'Premium' ? t.dataset.prem : t.id === 'n900' || (t.closest('#game')) ? 'Snooker 900' : t.id === 'rpic' || t.id === 'lnp' ? 'The recap picture' : /^#?h/.test(t.id || '') || t.closest('#hc') ? 'Head starts' : '');
+}, true);
+function openAccount() {
+  const a = window.bcAccount; if (!a) return;
+  const lg = a.league || {};
+  dlg.innerHTML = `<h2>${esc(lg.name || 'Your league')}</h2>
+    <p class="note">${lg.founding ? 'Founders’ league · private to the founding members.' : 'Private league · only people you invite can see it.'}</p>
+    ${(a.pending || []).length ? `<p class="lbl"><span>Asking to join</span></p><div style="display:grid;gap:8px">${a.pending.map(w => `<div class="acc-row"><span>${esc(w)}</span><span style="display:flex;gap:6px"><button class="primary" data-ap="${esc(w)}">Let in</button><button data-dc="${esc(w)}">Decline</button></span></div>`).join('')}</div>` : ''}
+    ${lg.owner && !lg.founding ? `<div class="acc-code"><small>Invite code</small><b>${esc(lg.code || '')}</b><small>Players sign up at baizeclub.pro, tap “Ask to join” and enter this code. You then let them in here.</small><button id="acopy">Copy invite message</button></div>` : ''}
+    <div class="acc-row"><span>${a.premium ? `${ic('star')} <b>${a.founder ? 'Founding member' : 'Premium'}</b> · everything unlocked` : 'Free account · ' + FREE_KEEP + ' matches kept'}</span>${a.premium ? '' : '<button class="primary" data-prem="Premium">Unlock £2.99</button>'}</div>
+    ${(a.leagues || []).length > 1 ? `<p class="lbl"><span>Your leagues</span></p><div style="display:grid;gap:8px">${a.leagues.map(l => `<button data-lg="${esc(l.id)}" class="${l.id === lg.id ? 'primary' : ''}">${esc(l.name)}${l.founding ? ' · founders' : ''}</button>`).join('')}</div>` : ''}
+    <div style="display:grid;gap:8px;margin-top:12px"><button id="ajoin">Join or start another league</button></div>
+    <p class="note">Signed in as <b>${esc(a.email)}</b> · <button class="linkb" id="aout">Sign out</button></p>
+    <div class="end"><button id="x">Close</button></div>`;
+  document.getElementById('x').onclick = close;
+  document.getElementById('aout').onclick = () => { close(); a.signOut(); };
+  document.getElementById('ajoin').onclick = () => { close(); a.joinLeague(); };
+  dlg.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => { try { await a.approve(b.dataset.ap); a.pending = a.pending.filter(w => w !== b.dataset.ap); toast('Let in. They can now pick their player.'); openAccount(); } catch (e) { toast('Couldn’t update the league'); } });
+  dlg.querySelectorAll('[data-dc]').forEach(b => b.onclick = async () => { try { await a.decline(b.dataset.dc); a.pending = a.pending.filter(w => w !== b.dataset.dc); openAccount(); } catch (e) { toast('Couldn’t update the league'); } });
+  dlg.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => { if (b.dataset.lg !== lg.id) a.switchLeague(b.dataset.lg); else close(); });
+  const cp = document.getElementById('acopy'); if (cp) cp.onclick = () => { close(); copyText(`Join my snooker league “${lg.name}” on The Baize Club: go to baizeclub.pro, sign up, tap Join league and enter the code ${lg.code}.`, 'Invite message'); };
+  shade.classList.add('show');
+}
+function ensureMyProfile() {
+  const a = window.bcAccount; if (!a || !a.player) return;
+  if (profiles[a.player] || allPlayerNames().some(n => slug(n) === a.player)) return;
+  const nm = (a.names || {})[a.player]; if (!nm) return;
+  profiles[a.player] = { name: nm, nickname: '', colour: '', photo: '' }; try { localStorage.setItem(PKEY, JSON.stringify(profiles)); } catch (e) { }
+  enqueue('players/' + a.player, profiles[a.player]);
 }
 
 // ---------- Rivalry ----------
@@ -4081,6 +4376,7 @@ function hrTalk() {
   return ['⚖', `Suggested: <b>${firstN(sg.player)} +${sg.start}</b> head start`, `${firstN(sg.player)} has won ${sg.lo.pct}% of recent frames, ${firstN(sg.hi.player || sg.hi.n)} ${sg.hi.pct}%. Drops 5 for each night ${firstN(sg.player)} wins · tap to set up`, '', 'hrnew'];
 }
 function homeTrophyCard() {
+  if (!isPrem()) return premiumCard();
   try {
     const signed = typeof me === 'function' && me(), nm = signed || regulars()[0] || allPlayerNames()[0]; if (!nm) return '';
     const a = achOf(nm), lv = trophyLevel(a.got), sp = seasonPass(nm), wk = thisWeek(nm), cnt = t => BADGES.filter(b => b.tier === t && a.got[b.id]).length;
