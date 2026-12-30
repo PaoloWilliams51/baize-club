@@ -1135,7 +1135,7 @@ em.ur{color:#f0b0ff}em.ra{color:#ffd36a}em.co{color:#9fb0dc}
   .dview>.seg{max-width:640px;justify-self:center;width:100%}
   .setup.s2.poolset{grid-template-columns:minmax(0,1fr)}
   .poolset .psform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:20px;align-items:start}
-  .poolset .psform>h2{grid-column:1/-1}
+  .poolset .psform>h2,.poolset .psform>.krules,.poolset .psform>#kerr{grid-column:1/-1}
 }
 @media(min-width:1500px){
   .home,body:not([data-pg=home]) #app>.home,.home.hx,.prac{max-width:1480px}
@@ -1165,6 +1165,8 @@ em.ur{color:#f0b0ff}em.ra{color:#ffd36a}em.co{color:#9fb0dc}
 @media(max-width:600px){.mtab .tl{display:none}}
 @media(max-width:440px){.mbar{display:none}.mtab{font-size:13px}.mtab td,.mtab th{padding:7px 5px}}
 .plcols2{display:grid;gap:26px}@media(min-width:1100px){.plcols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}}
+.potm>div{flex:1 0 150px;max-width:220px}
+@media(min-width:700px){.tpop{top:calc(104px + env(safe-area-inset-top));opacity:0;transition:transform .45s cubic-bezier(.2,.9,.2,1.1),opacity .3s}.tpop.in{opacity:1}}
 /* Phone: wide tables scroll inside their card instead of being cut off */
 .totals{overflow-x:auto}
 </style>
@@ -1494,9 +1496,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261230232119">
+<meta name="bc-build" content="20261230232726">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261230232119',busy=0;
+<script>(function(){var B='20261230232726',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -2282,8 +2284,8 @@ function renderSetup() {
       <span class="tline ${setup.type}">${setup.type === 'league' ? ic('check') + ' Counts for league points' : '○ Doesn’t count for the table'}</span></div>
     <div class="field" ${dbl ? 'style="display:none"' : ''}><span>Handicap</span><div class="seg" id="hc"><button data-v="0" class="${!setup.hcap && !hrOn ? 'sel' : ''}">Off</button><button data-v="3" class="${setup.hcap && !hrOn && setup.autoHs ? 'sel' : ''}">Auto</button><button data-v="1" class="${setup.hcap && !hrOn && !setup.autoHs ? 'sel' : ''}">Head starts</button>${hs && !hs.review && hrIn && setup.type === 'league' ? `<button data-v="2" class="${hrOn ? 'sel' : ''}">Challenge</button>` : ''}</div>
       ${hrOn ? `<span class="note">Set by the head start challenge: ${setup.players.slice(0, n).map((p, i) => same((p || '').trim(), hs.R.player) ? `<b style="color:#9cc8f0">${esc(first(p))} +${hrStart[i]}</b>` : `${esc(first(p || 'Player ' + (i + 1)))} 0`).join(' · ')}. Pick Head starts to change it for tonight only.</span><button class="hrnew" id="hredit2">Change the challenge…</button>`
-      : !hs ? `<button class="hrnew" id="hrnew">${ic('plus')} Set up a head start challenge…</button>` : ''}
-      ${setup.hcap && !hrOn && setup.autoHs ? `<span class="note">Auto: worked out from the handicap table ratings (${setup.players.slice(0, n).map(p => { const a = autoHeadStarts([p.trim(), ...setup.players.slice(0, n).filter(q => q !== p).map(q => q.trim())]); return esc(first(p || '?')) + ' ' + (a && a.ratings[0] != null ? a.ratings[0] : 'new'); }).join(' · ')}). The stronger the player, the smaller their start. Tweak below for tonight, or tap Off.</span>` : ''}
+      : !hs && !hsAuto ? `<button class="hrnew" id="hrnew">${ic('plus')} Set up a head start challenge…</button>` : ''}
+      ${setup.hcap && !hrOn && setup.autoHs && hsRule && hsRule.mode === 'winner' ? `<span class="note">Auto: house head starts. ${esc(first(hsRule.anchor))} always starts on 0; whoever wins the night drops 5 for next week, everyone else stays the same. No drop-outs when there are head starts. Tweak below for tonight, or tap Off.</span>` : setup.hcap && !hrOn && setup.autoHs ? `<span class="note">Auto: worked out from the handicap table ratings (${setup.players.slice(0, n).map(p => { const a = autoHeadStarts([p.trim(), ...setup.players.slice(0, n).filter(q => q !== p).map(q => q.trim())]); return esc(first(p || '?')) + ' ' + (a && a.ratings[0] != null ? a.ratings[0] : 'new'); }).join(' · ')}). The stronger the player, the smaller their start. Tweak below for tonight, or tap Off.</span>` : ''}
       ${setup.hcap && !hrOn ? `${setup.players.slice(0, n).map((nm, i) => `<div class="prow" style="grid-template-columns:minmax(0,1fr) 48px 64px 48px"><span>${esc(short(nm || 'Player ' + (i + 1)))}</span><button class="hcm" data-i="${i}" aria-label="Less">−</button><b class="num" style="text-align:center;font-size:22px">${setup.start[i] || 0}</b><button class="hcp" data-i="${i}" aria-label="More">+</button></div>`).join('')}
       <div class="seg"><button id="hcs">Suggest from recent form</button></div><span class="note">Each player starts every frame with this many points. League points are scored as normal.</span>` : ''}</div>
     <p class="note" id="guest" style="color:var(--gold)" ${ps0guest() ? '' : 'hidden'}>Someone new is playing. Pick Friendly if it shouldn’t count for the league.</p>
@@ -3929,11 +3931,11 @@ function openRules() {
     <div style="display:grid;gap:10px;font-size:15px;line-height:1.5">
     <p><b style="color:var(--gold)">Fouls.</b> Value of the ball on, at least 4, at most 7. In 3-way the points go to the previous player only. In Standard the next player chooses: play on, free ball, or put the offender back in. In Snooker 900 the next player always plays on with ball in hand.</p>
     <p><b style="color:var(--gold)">Turns in 3-way.</b> The breaker moves on one each frame and the direction of play flips, so every line-up comes round once in six frames.</p>
-    <p><b style="color:var(--gold)">Drop-out.</b> In Standard 3-way, a player who needs three or more snookers drops out and finishes last. The other two play on.</p>
+    <p><b style="color:var(--gold)">Drop-out.</b> In Standard 3-way, a player who needs three or more snookers drops out and finishes last. The other two play on. <i>Not in matches with head starts</i>: those frames are played to the end.</p>
     <p><b style="color:var(--gold)">Tied frame.</b> Re-spotted black between the tied players. A foul on it loses.</p>
     <p><b style="color:var(--gold)">League points.</b> 3-way: 3, 2 and 1 per frame, plus 1 for the frame’s highest break. 1v1: 1 per frame won, plus 1 for the match’s highest break. Friendlies don’t count.</p>
     <p><b style="color:var(--gold)">Snooker 900.</b> Every shot must pot a ball or hit a cushion after contact, or it’s a foul (No cushion). Timed frames re-rack when the table is cleared. Level on frames and points at full time: Blue Ball Shootout.</p>
-    <p><b style="color:var(--gold)">Handicaps.</b> Optional. Head starts are added at the start of every frame; league points are scored as normal. A <i>head start challenge</i> gives one player a set head start for a few match nights (league only); it drops after each night they win, and everyone else has to beat the start.</p>
+    ${hsAuto && hsRule && hsRule.mode === 'winner' ? `<p><b style="color:var(--gold)">Head starts.</b> Added at the start of every frame; league points are scored as normal. ${esc(first(hsRule.anchor))} always starts on 0. Whoever wins the match night drops 5 for the next one; everyone else keeps theirs. If ${esc(first(hsRule.anchor))} wins the night, nobody moves. Agreed 30 Dec 2026, to be looked at again by the end of March.</p>` : `<p><b style="color:var(--gold)">Handicaps.</b> Optional. Head starts are added at the start of every frame; league points are scored as normal. A <i>head start challenge</i> gives one player a set head start for a few match nights (league only); it drops after each night they win, and everyone else has to beat the start.</p>`}
     </div><div class="end"><button class="primary" id="x">Close</button></div>`;
   document.getElementById('x').onclick = close;
   shade.classList.add('show');
@@ -4929,6 +4931,11 @@ function hrTalk() {
   const hs = hrState();
   if (hs && hs.review) return ['⚖', `<b>${firstN(hs.R.player)}’s head start challenge</b> is done: ${hs.nightWins} night${hs.nightWins === 1 ? '' : 's'} won`, `${hs.during != null ? hs.during + '% of frames won with the start' : ''}${hs.before != null ? ` · ${hs.before}% before` : ''} · tap to review`, '', 'setup'];
   if (hs) return ['⚖', `<b>${firstN(hs.R.player)}</b> starts every frame on <b>+${hs.pts}</b>`, `Head start challenge · night ${hs.night} of ${hs.R.nights}${hs.R.step ? ` · drops ${hs.R.step} for each night ${firstN(hs.R.player)} wins` : ''}`, '', 'setup'];
+  if (hsAuto) {
+    const ps = regulars().length >= 2 ? regulars() : FOUNDER_NAMES.slice(), a = autoHeadStarts(ps); if (!a) return null;
+    const rows = ps.map((n, i) => ({ n, v: a.start[i] })).sort((x, y) => y.v - x.v);
+    return ['⚖', `Next head starts: ${rows.map(r => `<b>${firstN(r.n)} ${r.v ? '+' + r.v : '0'}</b>`).join(' · ')}`, hsRule && hsRule.mode === 'winner' ? `${firstN(hsRule.anchor)} always starts on 0 · whoever wins the night drops 5 · no drop-outs with head starts` : 'Worked out from the handicap table · set automatically at the start of each league match', '', 'setup'];
+  }
   const sg = hrSuggest(); if (!sg) return null;
   return ['⚖', `Suggested: <b>${firstN(sg.player)} +${sg.start}</b> head start`, `${firstN(sg.player)} has won ${sg.lo.pct}% of recent frames, ${firstN(sg.hi.player || sg.hi.n)} ${sg.hi.pct}%. Drops 5 for each night ${firstN(sg.player)} wins · tap to set up`, '', 'hrnew'];
 }
@@ -5087,7 +5094,7 @@ function renderKillerSetup() {
   const kr = setup.kr = setup.kr || { lives: 3, stake: 0, black: 'off', rr: 1 };
   if (!setup.kps) setup.kps = setup.players.slice(0, 3).filter(n => n && n.trim());
   if (setup.kps.length < 2) setup.kps.push('', '');
-  app.innerHTML = `<div class="setup s2"><div class="sform">
+  app.innerHTML = `<div class="setup s2 poolset"><div class="sform psform">
     <h2>${pk ? 'Pool Killer' : 'Killer'}</h2>
     ${pk ? `<div class="field"><span>Game</span><div class="seg"><button id="kback">${ic('back')} Other pool games</button></div></div>` : ''}<div class="field" ${pk ? 'hidden' : ''}><span>Game</span><div class="gcards" id="game">
       <button data-v="standard" class="gc std"><span class="gc-ic"><i class="b r"></i><i class="b k"></i><i class="b p"></i></span><b>Standard</b><small>Classic rules · no clock</small></button>
