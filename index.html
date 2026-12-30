@@ -1450,9 +1450,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261230130220">
+<meta name="bc-build" content="20261230130414">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261230130220',busy=0;
+<script>(function(){var B='20261230130414',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -5542,7 +5542,16 @@ function autoHeadStarts(ps) {
   const start = ps.map((n, i) => {
     if (i === ai) return 0;
     const t = target[i], x = lastAuto.find(y => y.players.some(q => same(q, n))); if (!x) return t;
-    const prev = +x.start[x.players.findIndex(q => same(q, n))] || 0; if (prev === t || sessDay(x) === localToday()) return sessDay(x) === localToday() ? prev : t;
+    const prev = +x.start[x.players.findIndex(q => same(q, n))] || 0;
+    // House rule (30 Dec): whoever wins the night drops 5; everyone else keeps their head start.
+    if (hsRule && hsRule.mode === 'winner') {
+      if (sessDay(x) === localToday()) return prev;
+      const w = nightWinner(x);
+      if (w && same(w, n)) return Math.max(0, prev - 5);
+      if (w && hsRule.up && ai >= 0 && same(w, ps[ai])) return Math.min(40, prev + 5);
+      return prev;
+    }
+    if (prev === t || sessDay(x) === localToday()) return sessDay(x) === localToday() ? prev : t;
     if (hsRule && hsRule.cap) return Math.max(0, Math.min(40, prev + Math.max(-hsRule.cap, Math.min(hsRule.cap, t - prev))));
     const half = prev + (t - prev) / 2, r = t > prev ? Math.ceil(half / 5) * 5 : Math.floor(half / 5) * 5;
     return Math.max(0, Math.min(40, r));
