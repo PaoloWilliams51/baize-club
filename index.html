@@ -1450,9 +1450,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261224080434">
+<meta name="bc-build" content="20261230125639">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261224080434',busy=0;
+<script>(function(){var B='20261230125639',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -1908,7 +1908,10 @@ async function flush() {
   flushing = true;
   try {
     while (pendingCount()) {
-      const path = Object.keys(queue).sort((a, b) => queue[a].at - queue[b].at)[0], job = queue[path];
+      // Match saves wait until this device has seen the cloud's copy, so an old copy can't overwrite a newer one.
+      const ready = Object.keys(queue).filter(k => remoteReady || !k.startsWith('sessions/'));
+      if (!ready.length) break;
+      const path = ready.sort((a, b) => queue[a].at - queue[b].at)[0], job = queue[path];
       try { if (job.del) await db.doc(path).delete(); else await db.doc(path).set(job.data); }
       catch (e) {
         if (e && (e.code === 'invalid_argument' || e.code === 'transform_error')) { delete queue[path]; saveQueue(); status('Something couldn’t be saved online: it was rejected.', 'bad'); continue; }
@@ -1944,6 +1947,7 @@ function healFromThisDevice() {
   } catch (e) { }
 }
 // Has another device taken over this match since this device got control of it?
+let remoteReady = false; // true once this device has seen the cloud's copy of the matches
 function lostControl(x) {
   const r = (remote || []).find(d => d && String(d.id) === String(x.id)); if (!r) return false;
   const rf = Array.isArray(r.frames) ? r.frames.length : 0, lf = (x.frames || []).length;
@@ -1953,7 +1957,7 @@ function lostControl(x) {
 }
 async function cloudSave(S) {
   if (!S) return;
-  if (lostControl(S)) return takenOver();
+  if (remoteReady && lostControl(S)) return takenOver();
   try {
     const tot = summary(norm(S)).rows.map(r => ({ ...r })); tot.sort((a, b) => S.players.indexOf(a.name) - S.players.indexOf(b.name));
     enqueue('sessions/' + S.id, { scorer: DEVID, autohs: !!S.autohs, id: S.id, started: S.started, updated: new Date().toISOString(), players: S.players, reds: S.reds, matchType: S.type, cup: S.cup || null, mode: isDbl(S) ? 'doubles' : S.players.length === 3 ? '3way' : '1v1', teams: isDbl(S) ? S.teams.flat() : null, status: S.finished ? 'completed' : 'live', frames: S.frames.map(ev => ({ events: ev })), current: S.events, gameMode: is900(S) ? 'snooker900' : 'standard', format: S.fmt || '', clock: S.clock || null, start: S.start || null, hcrun: S.hcrun || null, fclock: S.fclock || null, frameTimes: S.ftimes || [], shot: S.shot || 0, crunch: !!S.crunch, mins: S.mins || 0, bestOf: S.bestOf || 0, shootout: S.shootout || null, totals: tot.map(t => ({ player: t.name, points: t.points, framesWon: t.framesWon, highBreak: t.highBreak })) });
@@ -1967,6 +1971,11 @@ async function cloudSave(S) {
     const t = setTimeout(() => { if (remote === null) { remoteNote = 'Saved matches can’t be reached yet. Showing matches from this device.'; if (view === 'home') render(); } }, 10000);
     db.collection('sessions').orderBy('started', 'desc').limit(300).onSnapshot(snap => {
       clearTimeout(t); remote = snap.docs.map(d => d.data()); remoteNote = '';
+      if (!remoteReady) {
+        remoteReady = true;
+        for (const k of Object.keys(queue)) { const j = queue[k]; if (k.startsWith('sessions/') && j && !j.del && j.data && j.data.scorer !== DEVID && lostControl(j.data)) { delete queue[k]; } else if (k.startsWith('sessions/') && j && !j.del && j.data && lostControl({ ...j.data, ctl: j.data.ctl || Date.parse(j.data.updated || 0) })) { delete queue[k]; } }
+        saveQueue(); flush();
+      }
       if (S && !S.finished) { if (lostControl(S)) takenOver(); else if (firstSnap) cloudSave(JSON.parse(JSON.stringify(S))); }
       if (firstSnap) { firstSnap = false; healFromThisDevice(); }
       if (['home', 'detail', 'matches', 'live', 'players', 'player', 'seasons'].includes(view)) render();
