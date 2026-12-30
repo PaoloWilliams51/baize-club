@@ -1149,6 +1149,21 @@ em.ur{color:#f0b0ff}em.ra{color:#ffd36a}em.co{color:#9fb0dc}
 .dghost .pb{width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;display:block;overflow:visible;place-items:initial}
 /* Honour chips on dark backgrounds need light text */
 .fbadge.cupb{color:#f3d27a;border:1px solid #8a6a24}.fbadge.progb{color:#d6f2e2;border:1px solid #2a6b4d}
+
+/* Player page, consolidated (30 Dec) */
+.plst{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.plst .stat small+b+small,.plst .stat b+small{display:block;opacity:.75;font-size:12px;margin-top:2px}
+.plform{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.plcols{display:grid;gap:26px}.plside{display:grid;gap:26px;align-content:start}
+@media(min-width:900px){.plcols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}}
+@media(min-width:1100px){.plst{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;text-align:right;padding:6px 8px;font-weight:600}
+.mtab th:first-child,.mtab td:first-child{text-align:left}.mtab td{text-align:right;padding:8px;border-top:1px solid #ffffff12;white-space:nowrap}
+.mtab td:nth-child(2){display:flex;align-items:center;justify-content:flex-end;gap:8px}.mbar{flex:1;max-width:160px;height:6px;border-radius:9px;background:#ffffff12;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#c9982f,#f3d27a);border-radius:9px}
+.mtall{margin-top:10px;width:100%}
+.mtab td:nth-child(2) b{min-width:2.8em;text-align:right}
+@media(max-width:600px){.mtab .tl{display:none}}
+@media(max-width:440px){.mbar{display:none}.mtab{font-size:13px}.mtab td,.mtab th{padding:7px 5px}}
 /* Phone: wide tables scroll inside their card instead of being cut off */
 .totals{overflow-x:auto}
 </style>
@@ -1478,9 +1493,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261230231357">
+<meta name="bc-build" content="20261230231928">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261230231357',busy=0;
+<script>(function(){var B='20261230231928',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -2925,6 +2940,21 @@ function renderPlayers() {
   app.querySelectorAll('.pcard').forEach(b => b.onclick = () => { playerName = b.dataset.name; backToP = 'players'; view = 'player'; render(); });
 }
 
+// Season race only (the month-by-month charts now live in the player's month table).
+function raceSection(name) {
+  const race = seasonRace(name); if (!(race.z && race.series.length)) return '';
+  return `<section><p class="lbl"><span>Season race · ${esc(race.z.name)}</span></p><div class="totals">${lineChart(race.series, race.labels, { label: 'League points over the season', min: 0, h: 240 })}<p class="note">League points added up night by night. ${esc(short(name))} is the thick line.</p></div></section>`;
+}
+// One compact table instead of four separate month charts.
+function monthTable(name, st, ph) {
+  const mf = monthlyForm(name), ks = [...new Set([...Object.keys(ph.months), ...Object.keys(st.monthBest)])].sort().reverse();
+  if (!ks.length) return '';
+  const byLabel = {}; (mf.labels || []).forEach((l, i) => byLabel[l] = i);
+  const maxPts = Math.max(1, ...ks.map(k => ph.months[k] || 0)), open = window.__pmAll === name, rows = open ? ks : ks.slice(0, 6);
+  return `<section><p class="lbl"><span>Month by month</span></p><div class="totals"><table class="mtab"><thead><tr><th>Month</th><th><span class="tl">League </span>pts</th><th>Best<span class="tl"> break</span></th><th>Avg<span class="tl"> frame</span></th><th>Win<span class="tl"> rate</span></th></tr></thead><tbody>
+    ${rows.map(k => { const i = byLabel[monthLabel(k)], v = ph.months[k]; return `<tr><td>${esc(monthLabel(k))}</td><td><span class="mbar"><i style="width:${((v || 0) / maxPts * 100).toFixed(0)}%"></i></span><b>${v != null ? fmt(v) : '–'}</b></td><td>${st.monthBest[k] != null ? st.monthBest[k] : '–'}</td><td>${i != null && mf.avg[i] != null ? fmt(mf.avg[i]) : '–'}</td><td>${i != null && mf.win[i] != null ? mf.win[i] + '%' : '–'}</td></tr>`; }).join('')}
+    </tbody></table>${ks.length > 6 ? `<button class="mtall" data-n="${esc(name)}">${open ? 'Show fewer months' : `Show all ${ks.length} months`}</button>` : ''}<p class="note">${pmode === 'league' ? 'League games only' : 'All games'}. Head starts are taken off frame scores, so averages stay fair.</p></div></section>`;
+}
 function renderPlayer() {
   const name = playerName; if (!name) { view = 'players'; return renderPlayers(); }
   document.getElementById('hdr').textContent = 'Player';
@@ -2946,56 +2976,43 @@ function renderPlayer() {
       ${canEditPlayer(name) ? `<button id="edit">${signedIn() && me() && same(me(), name) ? 'Edit my profile' : 'Edit profile'}</button>` : ''}</div></div>
     <div class="seg" id="pm" style="max-width:380px"><button data-v="league" class="${pmode === 'league' ? 'sel' : ''}">League only</button><button data-v="all" class="${pmode === 'all' ? 'sel' : ''}">All games</button></div>
 
-    <section><p class="lbl"><span>Form and results</span></p>
-      <div class="stats">
+    <section class="pglance"><p class="lbl"><span>At a glance</span></p>
+      <div class="stats plst">
         <div class="stat"><small>Frames played</small><b>${st.frames}</b></div>
-        <div class="stat"><small>Frame wins</small><b>${fmt(st.wins)}</b></div>
-        <div class="stat"><small>Win rate</small><b>${winPct}%</b></div>
+        <div class="stat"><small>Frame wins</small><b>${fmt(st.wins)}</b><small>${winPct}% win rate</small></div>
         <div class="stat"><small>Avg place in 3-way</small><b>${avgPlace}</b></div>
+        <div class="stat"><small>Highest break</small><b>${st.hbAll}</b><small>top of the frame ${st.topOfFrame}</small></div>
+        <div class="stat"><small>Breaks of 10+</small><b>${b10}</b><small>${b20} of 20+ · avg ${avgBreak}*</small></div>
+        <div class="stat"><small>Pot success</small><b>${potPct}</b><small>${st.newFrames ? (st.fouls / st.newFrames).toFixed(1) : '–'} fouls a frame</small></div>
+        ${best ? `<div class="stat"><small>Best night</small><b>${fmt(best.pts)}</b><small>${esc(dateOf(best.x.started))} · ${best.frames} frames</small></div>` : ''}
+        ${nights.length ? `<div class="stat"><small>Average night</small><b>${fmt(Math.round(ph.nights.reduce((a, b) => a + b.pts, 0) / ph.nights.length * 10) / 10)}</b><small>league points${worst ? ` · toughest ${fmt(worst.pts)}` : ''}</small></div>` : ''}
       </div>
-      <p class="note" style="margin:12px 0 6px">Last 5 frames, newest first</p>
-      <div class="formrow">${last5.length ? last5.map(f => `<span class="chip ${f.place === 0 ? 'p1' : ''}">${ord(f.place)}<small>${f.n === 3 ? '3-way' : '1v1'}${f.g9 ? ' · 900' : ''}</small></span>`).join('') : '<span class="note">No frames yet.</span>'}</div></section>
+      <div class="plform"><span class="note">Last 5 frames</span><div class="formrow">${last5.length ? last5.map(f => `<span class="chip ${f.place === 0 ? 'p1' : ''}">${ord(f.place)}<small>${f.n === 3 ? '3-way' : '1v1'}${f.g9 ? ' · 900' : ''}</small></span>`).join('') : '<span class="note">No frames yet.</span>'}</div></div>
+    </section>
 
-    <section><p class="lbl"><span>Breaks</span></p>
-      <div class="stats">
-        <div class="stat"><small>Highest break</small><b>${st.hbAll}</b></div>
-        <div class="stat"><small>Top break of the frame</small><b>${st.topOfFrame}</b></div>
-        <div class="stat"><small>Breaks of 10+</small><b>${b10}</b></div>
-        <div class="stat"><small>Breaks of 20+</small><b>${b20}</b></div>
-        <div class="stat"><small>Average break*</small><b>${avgBreak}</b></div>
-      </div>
-      <p class="note" style="margin:12px 0 6px">Break-building, night by night</p><div class="totals">${breakChart(name)}</div>
-      ${Object.keys(st.monthBest).length ? `<p class="note" style="margin:12px 0 6px">Best break each month</p>${barRows(st.monthBest)}` : ''}
-      <p class="note">*From matches scored in the new app (${st.newBreaks.length} breaks so far). Base44 only saved each frame’s top break, so older breaks below that aren’t counted.</p></section>
-
-    <section><p class="lbl"><span>Head-to-head</span></p>
+    <div class="plcols">
+      <section><p class="lbl"><span>Break-building, night by night</span></p><div class="totals">${breakChart(name)}</div></section>
+      <div class="plside">
+      <section><p class="lbl"><span>Head-to-head</span></p>
       <div class="h2h">${h2h.length ? h2h.map(o => { const t = o.above + o.below; return `<button class="rv" data-name="${esc(o.name)}" style="display:block;width:100%;text-align:left;background:none;box-shadow:none;border:0;padding:6px 0;min-height:0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:4px"><span>v ${esc(short(o.name))} ${ic('next')}</span><span><b>${o.above}</b> above · ${o.below} below · ${t ? Math.round(o.above / t * 100) : 0}%</span></div><div class="split" role="img" aria-label="Finished above in ${o.above} of ${t} frames"><i style="width:${t ? (o.above / t * 100).toFixed(1) : 0}%"></i></div></button>`; }).join('') : '<p class="note">No shared frames yet.</p>'}</div>
       <p class="note">Every frame you both played: how often ${esc(short(name))} finished above or below each opponent. Tap one for the full rivalry.</p></section>
+      <section><p class="lbl"><span>Trophies</span></p>${trophySummary(name)}${cosOf(name).title ? `<p class="note">Season title: <b style="color:var(--gold)">“${esc(cosOf(name).title)}”</b></p>` : ''}</section>
+      </div>
+    </div>
 
-    <section><p class="lbl"><span>League points by month</span></p>
-      ${Object.keys(ph.months).length ? barRows(ph.months, '') : '<p class="note">No league sessions yet.</p>'}
-      ${best ? `<div class="stats" style="margin-top:12px"><div class="stat"><small>Best night</small><b>${fmt(best.pts)}</b><small>${esc(dateOf(best.x.started))} · ${best.frames} frames</small></div>${worst ? `<div class="stat"><small>Toughest night</small><b>${fmt(worst.pts)}</b><small>${esc(dateOf(worst.x.started))} · ${worst.frames} frames</small></div>` : ''}<div class="stat"><small>Average per night</small><b>${(nights.reduce((a, n) => a + n.pts, 0) / nights.length).toFixed(1)}</b></div></div>` : ''}
-      <p class="note">League sessions only (always), without the Base44 carry-over.</p></section>
+    ${monthTable(name, st, ph)}
 
     ${doublesSection(name)}
     ${poolSection(name)}
-    ${trendsSection(name)}
+    ${raceSection(name)}
     ${seasonsSorted().filter(z => z.start <= todayISO()).length ? `<section><p class="lbl"><span>Season Wrapped</span></p><div class="seg">${seasonsSorted().filter(z => z.start <= todayISO()).slice(0, 3).map(z => `<button class="pwr" data-id="${esc(z.id)}">${ic('star')} ${esc(z.name)}${z.end >= todayISO() ? ' so far' : ''}</button>`).join('')}</div></section>` : ''}
-
-    <section><p class="lbl"><span>Trophies</span></p>${trophySummary(name)}${cosOf(name).title ? `<p class="note">Season title: <b style="color:var(--gold)">“${esc(cosOf(name).title)}”</b></p>` : ''}</section>
-
     <section><p class="lbl"><span>Practice</span></p>${(() => { const t = trainList().filter(t => same(t.player, name)); return t.length ? `<div class="stats">${DRILLS.filter(d => t.some(x => x.drill === d.id)).map(d => `<div class="stat"><small>${esc(d.name)}</small><b>${personalBest(name, d.id)}${d.mode === 'attempts' ? '<small style="display:inline"> / ' + d.n + '</small>' : ''}</b><small>best · ${t.filter(x => x.drill === d.id).length} played</small></div>`).join('')}</div>` : '<p class="note">No practice yet. Try a drill in the Practice tab.</p>'; })()}</section>
-
-    <section><p class="lbl"><span>Shot stats</span></p>
-      <div class="stats">
-        <div class="stat"><small>Pot success</small><b>${potPct}</b></div>
-        <div class="stat"><small>Fouls per frame</small><b>${st.newFrames ? (st.fouls / st.newFrames).toFixed(1) : '–'}</b></div>
-        <div class="stat"><small>Frames tracked</small><b>${st.newFrames}</b></div>
-      </div>
-      <p class="note">From matches scored in the new app only. Pot success counts pots against misses. Base44 didn’t save shots.</p></section>
+    <p class="note">*Breaks, pot success and fouls come from matches scored in the new app (${st.newBreaks.length} breaks, ${st.newFrames} frames). Base44 only saved each frame’s top break. League points never include the Base44 carry-over.</p>
   </div>`;
+
   document.getElementById('bk').onclick = () => { view = backToP; render(); };
   app.querySelectorAll('.pwr').forEach(b => b.onclick = () => openWrapped(seasonOf(b.dataset.id), name));
+  app.querySelectorAll('.mtall').forEach(b => b.onclick = () => { window.__pmAll = window.__pmAll === name ? null : name; render(); });
   app.querySelectorAll('#pm button').forEach(b => b.onclick = () => { pmode = b.dataset.v; render(); });
   const ed = document.getElementById('edit'); if (ed) ed.onclick = () => openProfile(name);
   app.querySelectorAll('.rv').forEach(b => b.onclick = () => { rivalA = name; rivalB = b.dataset.name; view = 'rivalry'; render(); });
