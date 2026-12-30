@@ -1123,6 +1123,34 @@ em.ur{color:#f0b0ff}em.ra{color:#ffd36a}em.co{color:#9fb0dc}
 .acc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid var(--line)}.acc-row .ic{width:14px;height:14px;fill:var(--gold)}
 .fbadge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:linear-gradient(180deg,#f3d27a,#c9982f);color:#231703}.fbadge .ic{width:12px;height:12px;fill:currentColor}
 .lgchip .pend{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:#d9382c;color:#fff}
+
+/* ---- Layout pass 30 Dec: use the whole screen on iPad and desktop ---- */
+.pgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+@media(min-width:900px){
+  .dview{max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .dview>#bk{justify-self:start}
+  .dview>h2,.dview>.report,.dview>.seg,.dview>.end,.dview>#bk,.dview>.note,.dview>p{grid-column:1/-1}
+  .dview>.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .dview>.report>.lbl,.dview>.report>.facts{grid-column:1/-1}
+  .dview>.seg{max-width:640px;justify-self:center;width:100%}
+  .setup.s2.poolset{grid-template-columns:minmax(0,1fr)}
+  .poolset .psform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:20px;align-items:start}
+  .poolset .psform>h2{grid-column:1/-1}
+}
+@media(min-width:1500px){
+  .home,body:not([data-pg=home]) #app>.home,.home.hx,.prac{max-width:1480px}
+  .setup.s2,.sb-in{max-width:1400px}
+  .dview{max-width:1480px}
+  .s2{max-width:1400px;grid-template-columns:minmax(0,760px) minmax(380px,1fr)}
+  .setup.s2.poolset{max-width:1400px}
+}
+@media(min-width:1100px){h3.month+.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.stats>:last-child:nth-child(odd),.facts>:last-child:nth-child(odd){grid-column:1/-1}}
+.dghost .pb{width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;display:block;overflow:visible;place-items:initial}
+/* Honour chips on dark backgrounds need light text */
+.fbadge.cupb{color:#f3d27a;border:1px solid #8a6a24}.fbadge.progb{color:#d6f2e2;border:1px solid #2a6b4d}
+/* Phone: wide tables scroll inside their card instead of being cut off */
+.totals{overflow-x:auto}
 </style>
 <script>
 /* Baize Club web: the app talks to window.claude.use(name). Here that is backed by Firebase. */
@@ -1450,9 +1478,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261230130414">
+<meta name="bc-build" content="20261230231357">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261230130414',busy=0;
+<script>(function(){var B='20261230231357',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -4958,7 +4986,7 @@ function renderDetail() {
   if (isKiller(x)) return renderKillerDetail(x);
   const sm = summary(x), ord = ['1st', '2nd', '3rd'], dbl = isDbl(x), lead = dbl && sm.teamRows ? sm.teamRows[0].name : sm.rows.length ? sm.rows[0].name : '';
   document.getElementById('hdr').textContent = `${dateOf(x.started)} · ${x.gameMode === 'snooker900' ? 'Snooker 900 · ' : ''}${dbl ? 'Doubles' : x.players.length === 3 ? '3-way' : '1v1'} · ${x.type === 'league' ? 'League' : 'Friendly'}`;
-  app.innerHTML = `<div class="setup">
+  app.innerHTML = `<div class="setup dview">
     <button id="bk" style="justify-self:start">${ic('back')} ${backTo === 'matches' ? 'All matches' : backTo === 'calendar' ? 'Calendar' : 'Home'}</button>
     <h2>${sm.frames.length ? esc(lead) + (x.live ? ' lead' + (dbl ? '' : 's') : dbl ? ' took the session' : ' took the session') : 'No frames finished'}</h2>
     ${dbl ? `<p class="note">Doubles: ${x.teams.map(t => t.map(esc).join(' & ')).join(' v ')}</p>` : ''}
@@ -6335,7 +6363,7 @@ function renderPoolSetup() {
   const n = ps.fmt === 'doubles' ? 4 : 2, nm = i => (ps.players[i] || '').trim(), A = ps.fmt === 'doubles' ? [nm(0), nm(1)].filter(Boolean).map(short).join(' & ') || 'Team A' : nm(0) || 'Player 1', B = ps.fmt === 'doubles' ? [nm(2), nm(3)].filter(Boolean).map(short).join(' & ') || 'Team B' : nm(1) || 'Player 2';
   let races = [ps.race, ps.race]; if (ps.hc === 'auto' && ps.fmt === '1v1' && nm(0) && nm(1)) races = autoRaces(nm(0), nm(1), ps.race); if (ps.hc === 'manual' && ps.races) races = ps.races.map(x => Math.max(1, Math.min(ps.race, x)));
   const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'sel' : ''}">${l}</button>`).join('')}</div>`;
-  app.innerHTML = `<div class="setup s2 poolset"><div class="sform">
+  app.innerHTML = `<div class="setup s2 poolset"><div class="sform psform">
     <h2>Pool</h2>
     <div class="field"><span>Game</span><div class="gcards" id="pgame">
       <button data-v="uk8" class="gc pl ${ps.game === 'uk8' ? 'sel' : ''}"><span class="gc-ic"><i class="b r"></i><i class="b r"></i><i class="b y"></i><i class="b y"></i><i class="b k"></i></span><b>UK 8-ball</b><small>Plain reds and yellows</small></button>
