@@ -1450,9 +1450,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261230125639">
+<meta name="bc-build" content="20261230130220">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261230125639',busy=0;
+<script>(function(){var B='20261230130220',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -1789,7 +1789,7 @@ function addHist(x) { try { const h = hist().filter(y => y.id !== x.id); h.unshi
 function dropHist(id) { try { localStorage.setItem(HKEY, JSON.stringify(hist().filter(y => y.id !== id))); } catch (e) { } }
 const is900 = x => !!x && (x.game === '900' || x.gameMode === 'snooker900');
 const timedOf = x => is900(x) && (x.fmt || x.format) === 'timed';
-const cfgOf = (x, n) => ({ players: x.players, reds: x.reds, order: E.orderForFrame(n, x.players.length), rerack: timedOf(x), dropouts: !timedOf(x), start: Array.isArray(x.start) && x.start.length === x.players.length ? x.start : null, teams: isDbl(x) ? x.teams : null, tm0: Math.floor((n - 1) / 2) % 2 });
+const cfgOf = (x, n) => ({ players: x.players, reds: x.reds, order: E.orderForFrame(n, x.players.length), rerack: timedOf(x), dropouts: !timedOf(x) && !x.nodrop, start: Array.isArray(x.start) && x.start.length === x.players.length ? x.start : null, teams: isDbl(x) ? x.teams : null, tm0: Math.floor((n - 1) / 2) % 2 });
 const isDbl = x => !!x && Array.isArray(x.teams) && x.teams.length === 2;
 const isKiller = x => !!x && (x.gameMode === 'killer' || x.game === 'killer');
 const teamsOf = t => !Array.isArray(t) ? null : t.length === 4 && t.every(v => typeof v === 'string') ? [[t[0], t[1]], [t[2], t[3]]] : t.length === 2 && t.every(Array.isArray) ? t.map(a => a.map(String)) : null;
@@ -1797,7 +1797,7 @@ const teamLabel = m => m.map(n => first(n)).join(' & ');
 const frameEvents = f => Array.isArray(f) ? f : (f && f.events) || [];
 function norm(d) {
   if (!d || !Array.isArray(d.players)) return null;
-  return { id: String(d.id), cup: d.cup && d.cup.id ? { id: String(d.cup.id), key: String(d.cup.key) } : null, teams: teamsOf(d.teams), killer: d.killer && typeof d.killer === 'object' ? d.killer : null, started: d.started || d.updated || '', players: d.players.map(String), reds: +d.reds || 0, type: d.matchType || d.type || 'league', frames: (d.frames || []).map(f => f && f.imported ? f : frameEvents(f)), gameMode: d.gameMode || (d.game === '900' ? 'snooker900' : d.game === 'killer' ? 'killer' : 'standard'), fmt: d.fmt || d.format || '', bestOf: +d.bestOf || 0, shootout: d.shootout || null, source: d.source || '', start: Array.isArray(d.start) ? d.start.map(v => +v || 0) : null, autohs: !!d.autohs, hcrun: d.hcrun && typeof d.hcrun === 'object' && d.hcrun.id ? d.hcrun : null, frameTimes: Array.isArray(d.frameTimes) ? d.frameTimes : Array.isArray(d.ftimes) ? d.ftimes : [], current: Array.isArray(d.current) ? d.current : Array.isArray(d.events) ? d.events : [], clock: d.clock && typeof d.clock === 'object' ? d.clock : null, updated: d.updated || '', shot: +d.shot || 0, finished: d.status ? d.status === 'completed' : !!d.finished, live: d.status ? d.status === 'live' : !d.finished };
+  return { id: String(d.id), cup: d.cup && d.cup.id ? { id: String(d.cup.id), key: String(d.cup.key) } : null, teams: teamsOf(d.teams), killer: d.killer && typeof d.killer === 'object' ? d.killer : null, started: d.started || d.updated || '', players: d.players.map(String), reds: +d.reds || 0, type: d.matchType || d.type || 'league', frames: (d.frames || []).map(f => f && f.imported ? f : frameEvents(f)), gameMode: d.gameMode || (d.game === '900' ? 'snooker900' : d.game === 'killer' ? 'killer' : 'standard'), fmt: d.fmt || d.format || '', bestOf: +d.bestOf || 0, shootout: d.shootout || null, source: d.source || '', start: Array.isArray(d.start) ? d.start.map(v => +v || 0) : null, nodrop: !!d.nodrop, autohs: !!d.autohs, hcrun: d.hcrun && typeof d.hcrun === 'object' && d.hcrun.id ? d.hcrun : null, frameTimes: Array.isArray(d.frameTimes) ? d.frameTimes : Array.isArray(d.ftimes) ? d.ftimes : [], current: Array.isArray(d.current) ? d.current : Array.isArray(d.events) ? d.events : [], clock: d.clock && typeof d.clock === 'object' ? d.clock : null, updated: d.updated || '', shot: +d.shot || 0, finished: d.status ? d.status === 'completed' : !!d.finished, live: d.status ? d.status === 'live' : !d.finished };
 }
 function importedFrame(players, im) {
   const n = players.length, idx = p => players.indexOf(p), el = im.eliminated || [], sc = im.scores || {};
@@ -1960,7 +1960,7 @@ async function cloudSave(S) {
   if (remoteReady && lostControl(S)) return takenOver();
   try {
     const tot = summary(norm(S)).rows.map(r => ({ ...r })); tot.sort((a, b) => S.players.indexOf(a.name) - S.players.indexOf(b.name));
-    enqueue('sessions/' + S.id, { scorer: DEVID, autohs: !!S.autohs, id: S.id, started: S.started, updated: new Date().toISOString(), players: S.players, reds: S.reds, matchType: S.type, cup: S.cup || null, mode: isDbl(S) ? 'doubles' : S.players.length === 3 ? '3way' : '1v1', teams: isDbl(S) ? S.teams.flat() : null, status: S.finished ? 'completed' : 'live', frames: S.frames.map(ev => ({ events: ev })), current: S.events, gameMode: is900(S) ? 'snooker900' : 'standard', format: S.fmt || '', clock: S.clock || null, start: S.start || null, hcrun: S.hcrun || null, fclock: S.fclock || null, frameTimes: S.ftimes || [], shot: S.shot || 0, crunch: !!S.crunch, mins: S.mins || 0, bestOf: S.bestOf || 0, shootout: S.shootout || null, totals: tot.map(t => ({ player: t.name, points: t.points, framesWon: t.framesWon, highBreak: t.highBreak })) });
+    enqueue('sessions/' + S.id, { scorer: DEVID, autohs: !!S.autohs, nodrop: !!S.nodrop, id: S.id, started: S.started, updated: new Date().toISOString(), players: S.players, reds: S.reds, matchType: S.type, cup: S.cup || null, mode: isDbl(S) ? 'doubles' : S.players.length === 3 ? '3way' : '1v1', teams: isDbl(S) ? S.teams.flat() : null, status: S.finished ? 'completed' : 'live', frames: S.frames.map(ev => ({ events: ev })), current: S.events, gameMode: is900(S) ? 'snooker900' : 'standard', format: S.fmt || '', clock: S.clock || null, start: S.start || null, hcrun: S.hcrun || null, fclock: S.fclock || null, frameTimes: S.ftimes || [], shot: S.shot || 0, crunch: !!S.crunch, mins: S.mins || 0, bestOf: S.bestOf || 0, shootout: S.shootout || null, totals: tot.map(t => ({ player: t.name, points: t.points, framesWon: t.framesWon, highBreak: t.highBreak })) });
   } catch (e) { status('Saved on this device only', 'bad'); }
 }
 (async () => {
@@ -2012,9 +2012,10 @@ async function cloudSave(S) {
         for (const d of snap.docs) { const v = d.data(); if (!v) continue;
           if (d.id.startsWith('prop_') && v.id) P[v.id] = v;
           else if (d.id.startsWith('pvote_') && v.pid && v.slug) (V[v.pid] = V[v.pid] || {})[v.slug] = v.v;
-          else if (d.id === 'hsauto' && !queue['settings/hsauto']) ha = !!v.on; }
+          else if (d.id === 'hsauto' && !queue['settings/hsauto']) ha = !!v.on;
+          else if (d.id === 'hsrule' && !queue['settings/hsrule']) hsRule = v && v.cap ? v : null; }
         for (const k of Object.keys(queue)) { const q = queue[k]; if (!q.data) continue; if (k.startsWith('settings/prop_')) P[q.data.id] = q.data; if (k.startsWith('settings/pvote_')) (V[q.data.pid] = V[q.data.pid] || {})[q.data.slug] = q.data.v; }
-        props = P; pvotes = V; hsAuto = ha; try { localStorage.setItem('baize_votes_v1', JSON.stringify({ props, pvotes, hsAuto })); } catch (e) { }
+        props = P; pvotes = V; hsAuto = ha; try { localStorage.setItem('baize_votes_v1', JSON.stringify({ props, pvotes, hsAuto, hsRule })); } catch (e) { }
         checkVotes(); if (['home', 'setup'].includes(view)) render(); }
       if (!queue['settings/hcrun']) { const h = snap.docs.find(d => d.id === 'hcrun'), v = h && h.data(); hcrun = v && v.player && v.id ? v : null; try { localStorage.setItem(HRKEY, JSON.stringify(hcrun)); } catch (e) { } }
       { const m = {}; for (const d of snap.docs) if (d.id.startsWith('cup_')) { const v = d.data(); if (v && v.id && Array.isArray(v.players)) m[v.id] = v; }
@@ -2336,6 +2337,8 @@ function renderSetup() {
       hcrun: !dbl && hrOn ? { id: hs.R.id, player: hs.R.player, pts: hs.pts } : null,
       clock: timed ? { remaining: setup.mins * 60000, since: Date.now() } : null, fclock: g9 ? null : { acc: 0, since: Date.now() }, ftimes: [] };
     if (setup.cup) { S.cup = { id: setup.cup.id, key: setup.cup.key }; if (!g9) S.bestOf = setup.cup.bestOf; S.cupLabel = setup.cup.label; }
+    // House rule (29 Dec): no 3-snooker drop-outs when anyone has a head start.
+    S.nodrop = !!(Array.isArray(S.start) && S.start.some(v => +v));
     setup.cup = null;
     view = 'match'; persist(); render(); showWalkOn(); pushLiveStart(S);
   };
@@ -3069,7 +3072,7 @@ function renderLive() {
     const go = () => {
       S = { ctl: Date.now(), id: x.id, started: x.started, players: x.players.slice(), reds: x.reds, type: x.type, frames: x.frames.map(f => Array.isArray(f) ? f : []), events: x.current.slice(), finished: false,
         game: is900(x) ? '900' : 'standard', fmt: x.fmt || '', bestOf: x.bestOf || 0, shot: x.shot || 0, crunch: !!raw.crunch, mins: +raw.mins || 15, clock: x.clock ? { remaining: Math.max(0, liveRem(x)), since: null } : null, shootout: x.shootout || null,
-        start: x.start ? x.start.slice() : null, autohs: !!x.autohs, hcrun: x.hcrun || null, cup: x.cup || null, teams: x.teams || null, fclock: raw.fclock || null, ftimes: (x.frameTimes || []).slice() };
+        start: x.start ? x.start.slice() : null, autohs: !!x.autohs, nodrop: !!x.nodrop, hcrun: x.hcrun || null, cup: x.cup || null, teams: x.teams || null, fclock: raw.fclock || null, ftimes: (x.frameTimes || []).slice() };
       view = 'match'; persist(); render();
     };
     if (S && !S.finished && S.id !== x.id) return confirmBox('Replace the match on this device?', 'This device already has a match in progress. Taking over will end that one, keeping its finished frames.', 'Take over', () => { S.events = []; S.finished = true; addHist(S); persist(); go(); });
@@ -5530,13 +5533,17 @@ function autoHeadStarts(ps) {
   const keep = period; period = 'all'; const rows = handicapRows(allSessions(true)); period = keep;
   const R = n => { const r = rows.find(q => same(q.name, n)); return r ? r.rating : null; };
   const rs = ps.map(R); if (rs.filter(v => v != null).length < 2) return null;
-  const known = rs.map(v => v == null ? 1000 : v), top = Math.max(...known);
-  const target = known.map(v => Math.min(40, Math.round((top - v) * 0.15 / 5) * 5));
+  const known = rs.map(v => v == null ? 1000 : v), ai = hsRule && hsRule.anchor ? ps.findIndex(n => same(n, hsRule.anchor)) : -1;
+  // With an anchor (the league's best player), everyone is measured against them and they always start on 0.
+  const top = ai >= 0 ? known[ai] : Math.max(...known);
+  const target = known.map((v, i) => i === ai ? 0 : Math.max(0, Math.min(40, Math.round((top - v) * 0.15 / 5) * 5)));
   // Change slowly: each new match night moves a player only halfway from the head start they had last time (in steps of 5).
   const lastAuto = allSessions(true).filter(x => x.autohs && Array.isArray(x.start) && x.type === 'league' && summary(x).frames.length).sort((a, b) => String(b.started).localeCompare(String(a.started)));
   const start = ps.map((n, i) => {
+    if (i === ai) return 0;
     const t = target[i], x = lastAuto.find(y => y.players.some(q => same(q, n))); if (!x) return t;
     const prev = +x.start[x.players.findIndex(q => same(q, n))] || 0; if (prev === t || sessDay(x) === localToday()) return sessDay(x) === localToday() ? prev : t;
+    if (hsRule && hsRule.cap) return Math.max(0, Math.min(40, prev + Math.max(-hsRule.cap, Math.min(hsRule.cap, t - prev))));
     const half = prev + (t - prev) / 2, r = t > prev ? Math.ceil(half / 5) * 5 : Math.floor(half / 5) * 5;
     return Math.max(0, Math.min(40, r));
   });
@@ -5544,9 +5551,17 @@ function autoHeadStarts(ps) {
 }
 
 // ---------- League votes: a suggested change everyone has to agree to ----------
-let props = {}, pvotes = {}, hsAuto = false;
-try { const c = JSON.parse(localStorage.getItem('baize_votes_v1') || 'null'); if (c) { props = c.props || {}; pvotes = c.pvotes || {}; hsAuto = !!c.hsAuto; } } catch (e) { }
+let props = {}, pvotes = {}, hsAuto = false, hsRule = null;
+try { const c = JSON.parse(localStorage.getItem('baize_votes_v1') || 'null'); if (c) { props = c.props || {}; pvotes = c.pvotes || {}; hsAuto = !!c.hsAuto; hsRule = c.hsRule || null; } } catch (e) { }
+function topLeaguePlayer() { const k = period; period = 'all'; let r = []; try { r = leagueRows(allSessions()); } catch (e) { } period = k; const v = voters(); const q = r.filter(x => v.some(n => same(n, x.name))).sort((a, b) => b.points - a.points)[0]; return q ? q.name : ''; }
+function hsRuleExample() {
+  const a = topLeaguePlayer(); if (!a) return '';
+  const keep = hsRule; hsRule = { anchor: a, cap: 5 }; let r = null; try { r = autoHeadStarts(voters().slice(0, 3)); } finally { hsRule = keep; }
+  if (!r) return '';
+  return 'Next match night that would be ' + voters().slice(0, 3).map((n, i) => `${first(n)} ${r.start[i] ? '+' + r.start[i] : '0'}`).join(', ') + '.';
+}
 const VOTE_PRESETS = {
+  hsrule: { title: n => `${n} always starts on 0, and head starts change by 5 at most each night`, body: n => `${n} has been the league’s top player since we started, so ${n} always starts on 0 and everyone else’s head start is measured against ${n}. A head start can only go up or down by 5 after each match night, so one good or bad night doesn’t wipe it out: it takes several weeks of winning to lose a big head start. Drop-outs at 3 snookers are switched off in any match with head starts.` },
   autohs: { title: 'Switch to automatic head starts', body: 'End the head start challenge and give everyone a head start worked out from the handicap table: the top-rated player starts on 0, the others get points to close the gap. It updates by itself after every league match. You can still change it for any single match at setup.' }
 };
 const voters = () => regulars().length >= 2 ? regulars() : FOUNDER_NAMES.slice();
@@ -5568,6 +5583,7 @@ function checkVotes(notify) {
     if (p.closed) continue;
     const r = voteResult(p); if (r === 'open') continue;
     putProp({ ...p, closed: r === 'yes' ? 'agreed' : 'not', closedAt: new Date().toISOString() });
+    if (r === 'yes' && p.action === 'hsrule' && p.anchor) { hsRule = { anchor: p.anchor, cap: 5 }; enqueue('settings/hsrule', { anchor: p.anchor, cap: 5, at: new Date().toISOString(), by: 'vote ' + p.id }); }
     if (r === 'yes' && p.action === 'autohs') { if (hcrun) { hcrun = null; saveHr(); } hsAuto = true; enqueue('settings/hsauto', { on: true, at: new Date().toISOString(), by: 'vote ' + p.id }); }
     if (notify) pushSend('night', r === 'yes' ? `Everyone agreed: ${p.title}` : `Not agreed: ${p.title}`, r === 'yes' ? (p.action === 'autohs' ? 'Automatic head starts are on from the next league match.' : 'It’s agreed.') : 'Not everyone agreed, so nothing changes.', { tag: 'vote-' + p.id });
   }
@@ -5596,17 +5612,18 @@ function bindVotes() {
   app.querySelectorAll('.vyes').forEach(b => b.onclick = () => castVote(b.dataset.id, 'yes'));
   app.querySelectorAll('.vno').forEach(b => b.onclick = () => castVote(b.dataset.id, 'no'));
   app.querySelectorAll('.vwd').forEach(b => b.onclick = () => confirmBox('Withdraw this suggestion?', 'It disappears for everyone and nothing changes.', 'Withdraw', () => { delete props[b.dataset.id]; enqueue('settings/prop_' + b.dataset.id, null); render(); }, 'Keep it'));
-  app.querySelectorAll('.vok').forEach(b => b.onclick = () => { const p = props[b.dataset.id]; if (p) { p.seen = { ...(p.seen || {}), [DEVID]: 1 }; try { localStorage.setItem('baize_votes_v1', JSON.stringify({ props, pvotes, hsAuto })); } catch (e) { } } render(); });
+  app.querySelectorAll('.vok').forEach(b => b.onclick = () => { const p = props[b.dataset.id]; if (p) { p.seen = { ...(p.seen || {}), [DEVID]: 1 }; try { localStorage.setItem('baize_votes_v1', JSON.stringify({ props, pvotes, hsAuto, hsRule })); } catch (e) { } } render(); });
 }
 function openSuggest() {
   const m = me(); if (!m) { toast('Sign in as one of the league’s players to suggest a change'); return; }
   if (Object.values(props).some(p => !p.closed)) { toast('There’s already a vote open. It’s on Home.'); view = 'home'; render(); return; }
-  let pick = hsAuto ? 'own' : 'autohs';
+  const anc = topLeaguePlayer(); let pick = hsAuto ? (anc && !hsRule ? 'hsrule' : 'own') : 'autohs';
   const dlg = document.getElementById('dlg'), shade = document.getElementById('shade');
   const draw = () => {
     dlg.innerHTML = `<h2>Suggest a change</h2><p class="note">Everyone in the league gets a notification and a vote at the top of Home. It only happens if all of you agree.</p>
       <div class="nchg">${hsAuto ? '' : `<button class="${pick === 'autohs' ? 'sel' : ''}" data-k="autohs"><b>${VOTE_PRESETS.autohs.title}</b><small>Ends the head start challenge. Head starts come from the handicap table for everyone.</small></button>`}
       ${!hsAuto && pick === 'autohs' && autoHsExample() ? `<p class="note" style="margin:0">${esc(autoHsExample())}</p>` : ''}
+      ${hsAuto && anc && !hsRule ? `<button class="${pick === 'hsrule' ? 'sel' : ''}" data-k="hsrule"><b>${esc(VOTE_PRESETS.hsrule.title(first(anc)))}</b><small>Slower head starts measured against ${esc(first(anc))}, and no drop-outs when there are head starts.</small></button>${pick === 'hsrule' && hsRuleExample() ? `<p class="note" style="margin:0">${esc(hsRuleExample())}</p>` : ''}` : ''}
       <button class="${pick === 'own' ? 'sel' : ''}" data-k="own"><b>Something else</b><small>Write your own suggestion, e.g. a rule change.</small></button></div>
       ${pick === 'own' ? `<label class="field"><span>Suggestion</span><input id="vt" maxlength="80" placeholder="e.g. Play best of 5 on match nights"></label><label class="field"><span>More detail (optional)</span><input id="vb" maxlength="300"></label>` : ''}
       <div class="end"><button id="x">Cancel</button><button class="primary" id="ok">Send to the league</button></div>`;
@@ -5614,9 +5631,10 @@ function openSuggest() {
     dlg.querySelector('#x').onclick = () => shade.classList.remove('show');
     dlg.querySelector('#ok').onclick = () => {
       let t, body, action = null;
-      if (pick === 'autohs') { t = VOTE_PRESETS.autohs.title; body = (VOTE_PRESETS.autohs.body + ' ' + autoHsExample()).trim(); action = 'autohs'; }
+      if (pick === 'hsrule') { t = VOTE_PRESETS.hsrule.title(first(anc)); body = (VOTE_PRESETS.hsrule.body(first(anc)) + ' ' + hsRuleExample()).trim(); action = 'hsrule'; }
+      else if (pick === 'autohs') { t = VOTE_PRESETS.autohs.title; body = (VOTE_PRESETS.autohs.body + ' ' + autoHsExample()).trim(); action = 'autohs'; }
       else { t = (dlg.querySelector('#vt').value || '').trim().replace(/\?+$/, ''); body = (dlg.querySelector('#vb').value || '').trim(); if (!t) { toast('Write the suggestion first'); return; } }
-      const p = { id: 'v' + Date.now().toString(36), title: t, body, action, by: m, at: new Date().toISOString() };
+      const p = { id: 'v' + Date.now().toString(36), title: t, body, action, anchor: action === 'hsrule' ? anc : null, by: m, at: new Date().toISOString() };
       putProp(p); shade.classList.remove('show');
       pushSend('night', `${first(m)} suggests: ${t}`, 'Everyone has to agree. Open The Baize Club to vote.', { tag: 'vote-' + p.id });
       toast('Sent. The vote is at the top of Home.'); view = 'home'; render();
