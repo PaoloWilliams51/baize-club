@@ -1164,6 +1164,7 @@ em.ur{color:#f0b0ff}em.ra{color:#ffd36a}em.co{color:#9fb0dc}
 .mtab td:nth-child(2) b{min-width:2.8em;text-align:right}
 @media(max-width:600px){.mtab .tl{display:none}}
 @media(max-width:440px){.mbar{display:none}.mtab{font-size:13px}.mtab td,.mtab th{padding:7px 5px}}
+.plcols2{display:grid;gap:26px}@media(min-width:1100px){.plcols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}}
 /* Phone: wide tables scroll inside their card instead of being cut off */
 .totals{overflow-x:auto}
 </style>
@@ -1493,9 +1494,9 @@ if (fb) {
 }
 </script>
 
-<meta name="bc-build" content="20261230231928">
+<meta name="bc-build" content="20261230232119">
 <style>#bcupd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid #e5bd5c;background:linear-gradient(180deg,#1b4630,#0f2a1d);color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;box-shadow:0 12px 30px #000a;cursor:pointer}#bcupd b{color:#e5bd5c}#bcupd.show{display:flex}</style>
-<script>(function(){var B='20261230231928',busy=0;
+<script>(function(){var B='20261230232119',busy=0;
 function check(){if(busy||location.protocol!=='https:')return;busy=1;
 fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="bc-build" content="(\d+)"/);if(m&&m[1]!==B)show();}).catch(function(){}).then(function(){busy=0});}
 function show(){var e=document.getElementById('bcupd');if(!e){e=document.createElement('button');e.id='bcupd';e.innerHTML='<b>New version ready</b> Tap to update';e.onclick=function(){location.replace('./?v='+Date.now());};document.body.appendChild(e);}e.classList.add('show');}
@@ -3000,11 +3001,10 @@ function renderPlayer() {
       </div>
     </div>
 
-    ${monthTable(name, st, ph)}
+    <div class="plcols2">${monthTable(name, st, ph)}${raceSection(name)}</div>
 
     ${doublesSection(name)}
     ${poolSection(name)}
-    ${raceSection(name)}
     ${seasonsSorted().filter(z => z.start <= todayISO()).length ? `<section><p class="lbl"><span>Season Wrapped</span></p><div class="seg">${seasonsSorted().filter(z => z.start <= todayISO()).slice(0, 3).map(z => `<button class="pwr" data-id="${esc(z.id)}">${ic('star')} ${esc(z.name)}${z.end >= todayISO() ? ' so far' : ''}</button>`).join('')}</div></section>` : ''}
     <section><p class="lbl"><span>Practice</span></p>${(() => { const t = trainList().filter(t => same(t.player, name)); return t.length ? `<div class="stats">${DRILLS.filter(d => t.some(x => x.drill === d.id)).map(d => `<div class="stat"><small>${esc(d.name)}</small><b>${personalBest(name, d.id)}${d.mode === 'attempts' ? '<small style="display:inline"> / ' + d.n + '</small>' : ''}</b><small>best · ${t.filter(x => x.drill === d.id).length} played</small></div>`).join('')}</div>` : '<p class="note">No practice yet. Try a drill in the Practice tab.</p>'; })()}</section>
     <p class="note">*Breaks, pot success and fouls come from matches scored in the new app (${st.newBreaks.length} breaks, ${st.newFrames} frames). Base44 only saved each frame’s top break. League points never include the Base44 carry-over.</p>
